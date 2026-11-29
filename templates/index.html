@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AEROVA • Autonomous Urban Air Quality & Smog Mitigation AI</title>
+
+  <!-- Google Fonts: Outfit (Primary & Display), Space Grotesk, Cinzel (Sacred), JetBrains Mono (Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            torii: {
+              DEFAULT: '#dc2626',
+              bright: '#f43f5e',
+              dark: '#991b1b',
+              deep: '#7f1d1d',
+            },
+            sakura: {
+              DEFAULT: '#f472b6',
+              soft: '#fce7f3',
+              glow: '#fda4af',
+              vibrant: '#fb7185',
+            },
+            shrine: {
+              gold: '#f59e0b',
+              glow: '#fbbf24',
+              pale: '#fef3c7',
+            },
+            forest: {
+              950: '#050b08',
+              900: '#091610',
+              800: '#0e241b',
+              700: '#14382a',
+              600: '#1c4d39',
+              500: '#10b981',
+              400: '#34d399',
+            }
+          },
+          fontFamily: {
+            sans: ['Outfit', 'Inter', 'system-ui', 'sans-serif'],
+            display: ['Outfit', 'Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            sacred: ['Cinzel', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Marked.js for markdown rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="min-h-screen text-slate-100 antialiased selection:bg-rose-600 selection:text-white relative">
+
+  <!-- LIVING 3D ANIMATED SAMURAI & BLOOD MOON VIDEO BACKDROP -->
+  <div class="samurai-backdrop-wrapper">
+    <div class="samurai-backdrop"></div>
+    <video id="bgVideo" class="samurai-video-bg" autoplay loop muted playsinline webkit-playsinline preload="auto"
+      poster="/static/images/samurai_bg.jpg">
+      <source src="/static/videos/background.mp4" type="video/mp4">
+    </video>
+    <div class="blood-moon-aura"></div>
+    <div class="katana-glint"></div>
+    <div class="ink-mist-layer"></div>
+  </div>
+  <div class="samurai-vignette"></div>
+
+  <!-- ARCHITECTURAL ACCENT PILLARS (Left & Right Viewport Accents) -->
+  <div class="torii-pillar-left">
+    <div class="torii-pillar-ring" style="top: 18%;"></div>
+    <div class="torii-pillar-ring" style="top: 50%;"></div>
+    <div class="torii-pillar-ring" style="top: 82%;"></div>
+  </div>
+  <div class="torii-pillar-right">
+    <div class="torii-pillar-ring" style="top: 18%;"></div>
+    <div class="torii-pillar-ring" style="top: 50%;"></div>
+    <div class="torii-pillar-ring" style="top: 82%;"></div>
+  </div>
+
+  <!-- SAKURA BLOSSOM ACCENT OVERLAYS (Framing top corners) -->
+  <svg class="sakura-branch-tl" viewBox="0 0 360 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-20 -10 C 70 45, 160 35, 240 100 C 270 125, 305 135, 350 150" stroke="#331e10" stroke-width="7"
+      stroke-linecap="round" />
+    <path d="M80 40 C 115 80, 150 110, 195 130" stroke="#331e10" stroke-width="4" stroke-linecap="round" />
+    <path d="M170 55 C 205 35, 250 40, 285 55" stroke="#331e10" stroke-width="3" stroke-linecap="round" />
+    <path d="M240 100 C 265 80, 295 85, 320 95" stroke="#331e10" stroke-width="2.5" stroke-linecap="round" />
+
+    <g transform="translate(155, 48)">
+      <circle cx="0" cy="0" r="16" fill="#fce7f3" opacity="0.95" />
+      <circle cx="-7" cy="-7" r="9" fill="#f472b6" opacity="0.85" />
+      <circle cx="7" cy="-7" r="9" fill="#f472b6" opacity="0.85" />
+      <circle cx="-9" cy="5" r="9" fill="#f472b6" opacity="0.85" />
+      <circle cx="9" cy="5" r="9" fill="#f472b6" opacity="0.85" />
+      <circle cx="0" cy="9" r="9" fill="#fce7f3" opacity="0.95" />
+      <circle cx="0" cy="0" r="3.5" fill="#f59e0b" />
+    </g>
+    <g transform="translate(240, 100)">
+      <circle cx="0" cy="0" r="18" fill="#fce7f3" opacity="0.98" />
+      <circle cx="-8" cy="-8" r="10" fill="#fb7185" opacity="0.9" />
+      <circle cx="8" cy="-8" r="10" fill="#fb7185" opacity="0.9" />
+      <circle cx="-10" cy="6" r="10" fill="#fb7185" opacity="0.9" />
+      <circle cx="10" cy="6" r="10" fill="#fb7185" opacity="0.9" />
+      <circle cx="0" cy="10" r="10" fill="#ffffff" opacity="0.95" />
+      <circle cx="0" cy="0" r="4" fill="#f59e0b" />
+    </g>
+    <g transform="translate(315, 140)">
+      <circle cx="0" cy="0" r="14" fill="#fff1f2" opacity="0.95" />
+      <circle cx="-6" cy="-6" r="8" fill="#f472b6" opacity="0.85" />
+      <circle cx="6" cy="-6" r="8" fill="#f472b6" opacity="0.85" />
+      <circle cx="0" cy="0" r="3" fill="#f59e0b" />
+    </g>
+    <circle cx="100" cy="75" r="5.5" fill="#f43f5e" />
+    <circle cx="195" cy="130" r="6.5" fill="#f472b6" />
+    <circle cx="285" cy="58" r="5.5" fill="#fce7f3" />
+  </svg>
+
+  <svg class="sakura-branch-tr" viewBox="0 0 360 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-20 -10 C 70 45, 160 35, 240 100 C 270 125, 305 135, 350 150" stroke="#331e10" stroke-width="7"
+      stroke-linecap="round" />
+    <path d="M80 40 C 115 80, 150 110, 195 130" stroke="#331e10" stroke-width="4" stroke-linecap="round" />
+    <path d="M170 55 C 205 35, 250 40, 285 55" stroke="#331e10" stroke-width="3" stroke-linecap="round" />
+    <g transform="translate(150, 45)">
+      <circle cx="0" cy="0" r="16" fill="#fce7f3" opacity="0.95" />
+      <circle cx="-7" cy="-7" r="9" fill="#f472b6" opacity="0.85" />
+      <circle cx="7" cy="-7" r="9" fill="#f472b6" opacity="0.85" />
+      <circle cx="0" cy="0" r="3.5" fill="#f59e0b" />
+    </g>
+    <g transform="translate(235, 100)">
+      <circle cx="0" cy="0" r="18" fill="#fce7f3" opacity="0.98" />
+      <circle cx="-8" cy="-8" r="10" fill="#fb7185" opacity="0.9" />
+      <circle cx="8" cy="-8" r="10" fill="#fb7185" opacity="0.9" />
+      <circle cx="0" cy="0" r="4" fill="#f59e0b" />
+    </g>
+  </svg>
+
+  <!-- GLOBAL NAVIGATION HEADER -->
+  <header class="border-b border-rose-950/70 bg-[#040806]/95 backdrop-blur-md sticky top-0 z-40 relative">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
+
+        <!-- Top Bar: Brand Emblem & Mobile Quick Controls -->
+        <div class="flex items-center justify-between gap-2 min-w-0 w-full sm:w-auto">
+          <!-- Brand & Emblem -->
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div
+              class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-rose-700 via-rose-600 to-amber-500 flex items-center justify-center shadow-lg shadow-rose-950/60 relative border border-rose-300/50 shrink-0">
+              <svg class="w-5 h-5 sm:w-7 sm:h-7 text-white drop-shadow-md" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 5h20M4 8h16M7 5v15M17 5v15M6 13h12" />
+              </svg>
+              <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 sm:gap-2">
+                <span
+                  class="font-extrabold text-base sm:text-xl tracking-tight text-white flex items-center gap-1 font-['Outfit']">
+                  <span>AEROVA</span>
+                  <span class="text-xs text-rose-500 font-light">|</span>
+                  <span class="text-xs sm:text-base text-slate-100 font-bold truncate">Urban Air AI</span>
+                </span>
+                <span
+                  class="hidden lg:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/50 shrink-0">
+                  Prompt Wars • Challenge 06
+                </span>
+              </div>
+              <p class="text-[10px] sm:text-[11px] text-slate-400 hidden sm:block truncate">Winter Smog Intelligence
+                &bull; Exposure Defense &bull; Low-Emission Routines</p>
+            </div>
+          </div>
+
+          <!-- Mobile Only Quick Actions (Music & Settings) -->
+          <div class="flex sm:hidden items-center gap-1.5 shrink-0">
+            <button onclick="window.toggleJapaneseMusic && window.toggleJapaneseMusic()"
+              class="p-2 rounded-xl bg-[#0b1c15] text-slate-300 hover:text-rose-200 border border-emerald-800/80 active:scale-95 transition"
+              title="Toggle Japanese Theme Music" aria-label="Toggle Japanese Theme Music">
+              <i data-lucide="music" class="w-4 h-4 text-rose-400"></i>
+            </button>
+            <button onclick="document.getElementById('openSettingsBtn').click()"
+              class="p-2 rounded-xl bg-[#0b1c15] text-slate-300 hover:text-white border border-emerald-800/80 transition"
+              title="System Settings" aria-label="System Settings">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-rose-400"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Controls: City Selector (Full-width on mobile, auto on desktop) + Desktop Actions -->
+        <div class="flex items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
+          <!-- City Selector -->
+          <div class="relative flex items-center w-full sm:w-auto flex-1 sm:flex-none">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-400 absolute left-2.5 pointer-events-none"></i>
+            <select id="citySelect" aria-label="Select Target City for Smog Telemetry"
+              class="w-full sm:w-auto sm:max-w-[220px] lg:max-w-[260px] bg-[#0b1c15] text-slate-200 text-xs sm:text-sm font-medium rounded-xl pl-8 pr-7 py-2 border border-emerald-800/80 focus:outline-none focus:ring-2 focus:ring-rose-500 appearance-none cursor-pointer hover:border-rose-500 transition shadow-sm truncate">
+              <!-- Populated via JS -->
+            </select>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 absolute right-2 pointer-events-none"></i>
+          </div>
+
+          <!-- Desktop Quick Actions (Music, View Switcher, Settings) -->
+          <div class="hidden sm:flex items-center gap-2 shrink-0">
+            <!-- Japanese Theme Music Player Button -->
+            <button id="zenMusicToggleBtn" onclick="window.toggleJapaneseMusic && window.toggleJapaneseMusic()"
+              class="p-2 sm:p-2.5 rounded-xl bg-[#0b1c15] text-slate-300 hover:text-rose-200 border border-emerald-800/80 hover:border-rose-500/60 transition shadow-sm flex items-center gap-1.5 active:scale-95 group"
+              title="Toggle Japanese Theme Music" aria-label="Toggle Japanese Theme Music">
+              <i id="zenMusicIcon" data-lucide="music"
+                class="w-4 h-4 text-rose-400 group-hover:scale-110 transition-transform"></i>
+              <span id="zenMusicLabel" class="text-xs font-bold hidden xl:inline">Theme Song: Off</span>
+              <span id="zenMusicVisualizer" class="hidden items-center gap-0.5 h-3">
+                <span class="w-0.5 h-2 bg-rose-400 rounded-full animate-bounce"></span>
+                <span class="w-0.5 h-3 bg-rose-300 rounded-full animate-bounce" style="animation-delay: 0.15s"></span>
+                <span class="w-0.5 h-1.5 bg-rose-400 rounded-full animate-bounce" style="animation-delay: 0.3s"></span>
+              </span>
+            </button>
+
+            <!-- Demo Video Quick Trigger in Navigation -->
+            <button id="openDemoVideoBtn"
+              class="p-2 sm:p-2.5 rounded-xl bg-[#0b1c15] text-slate-300 hover:text-white border border-emerald-800/80 hover:border-amber-400/60 transition shadow-sm flex items-center gap-1.5 active:scale-95 group"
+              title="Watch Product Demo Video (7s Showcase)" aria-label="Watch Demo Video">
+              <i data-lucide="play-circle"
+                class="w-4 h-4 text-amber-400 group-hover:scale-110 transition-transform"></i>
+              <span class="text-xs font-bold hidden 2xl:inline text-amber-200">Demo</span>
+            </button>
+
+            <!-- Phone vs Dashboard View Toggle -->
+            <div class="bg-[#0b1c15] p-1 rounded-xl border border-emerald-800/60 flex items-center">
+              <button id="viewDashboardBtn"
+                class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 bg-rose-600 text-white shadow-sm transition">
+                <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+                <span class="hidden md:inline">Dashboard</span>
+              </button>
+              <button id="viewPhoneBtn"
+                class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 text-slate-400 hover:text-white transition">
+                <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                <span class="hidden md:inline">Mobile App</span>
+              </button>
+            </div>
+
+            <!-- Settings / Key Modal Trigger -->
+            <button id="openSettingsBtn"
+              class="p-2 sm:p-2.5 rounded-xl bg-[#0b1c15] text-slate-300 hover:text-white border border-emerald-800/60 hover:border-rose-500 transition"
+              title="System Settings & Gemini Model Configuration"
+              aria-label="System Settings & Gemini Model Configuration">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 sm:w-5 sm:h-5 text-rose-400"></i>
+            </button>
+          </div>
+
+          <audio id="japaneseThemeAudio" loop preload="auto">
+            <source src="/static/audio/japanese_spiral_theme.mp3" type="audio/mpeg">
+          </audio>
+
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN SANCTUARY CONTAINER -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-24 relative z-10">
+
+    <!-- HERO SECTION: Autonomous Urban Air Quality Assistant -->
+    <div class="shrine-honden p-4 sm:p-7 lg:p-9 mb-7 sm:mb-9 relative shrine-roof">
+      <!-- Golden Corner Brackets -->
+      <div class="kanamono-corner kanamono-tl"></div>
+      <div class="kanamono-corner kanamono-tr"></div>
+      <div class="kanamono-corner kanamono-bl"></div>
+      <div class="kanamono-corner kanamono-br"></div>
+
+      <!-- Ambient Living Aura Behind Hero -->
+      <div
+        class="absolute right-0 bottom-0 top-0 w-full sm:w-2/3 opacity-20 pointer-events-none overflow-hidden flex justify-end items-end">
+        <div class="w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-gradient-to-tr from-rose-600/30 to-amber-500/20 blur-3xl">
+        </div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10 pl-0 sm:pl-2">
+        <div class="max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-3">
+            <span
+              class="px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/50 flex items-center gap-1.5 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-rose-400 animate-ping"></span>
+              Autonomous Air Defense AI
+            </span>
+            <span
+              class="px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              Winter Smog & Thermal Inversion Engine
+            </span>
+          </div>
+
+          <h1
+            class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white font-['Outfit'] tracking-tight leading-tight">
+            Next-Gen Urban Air Quality Intelligence
+            <span class="block text-rose-400 font-sans text-lg sm:text-2xl font-semibold mt-1">Predictive Exposure
+              Mitigation & Community Protection</span>
+          </h1>
+
+          <p class="text-slate-200 text-xs sm:text-base mt-2.5 leading-relaxed font-sans">
+            An environmental intelligence platform engineered for severe winter air pollution and thermal inversion
+            navigation. Guiding families with
+            low-emission daily routines, open-source indoor air purification hacks (Corsi-Rosenthal boxes, solar flash
+            ventilation), and verified mathematical quantification of community health and emissions savings.
+          </p>
+
+          <!-- Core Value Props / Feature Chips -->
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 mt-3.5 text-xs text-emerald-300 font-medium">
+            <span
+              class="flex items-center gap-1.5 bg-[#07130e]/90 px-2.5 sm:px-3 py-1.5 rounded-xl border border-emerald-900/60">
+              <i data-lucide="wind" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-rose-400"></i> Adaptive Inversion Scheduling
+            </span>
+            <span
+              class="flex items-center gap-1.5 bg-[#07130e]/90 px-2.5 sm:px-3 py-1.5 rounded-xl border border-emerald-900/60">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400"></i> Hospital-Grade DIY
+              Filtration
+            </span>
+            <span
+              class="flex items-center gap-1.5 bg-[#07130e]/90 px-2.5 sm:px-3 py-1.5 rounded-xl border border-emerald-900/60">
+              <i data-lucide="heart-pulse" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sakura"></i> Quantified Lung & CO₂
+              Metrics
+            </span>
+          </div>
+        </div>
+
+        <!-- Quick Action Buttons -->
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 sm:gap-3.5 shrink-0 w-full sm:w-auto">
+          <button id="heroDemoVideoBtn"
+            class="px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl bg-gradient-to-r from-rose-700 via-rose-600 to-amber-500 hover:from-rose-600 hover:to-amber-400 text-white font-bold text-xs sm:text-sm shadow-xl shadow-rose-950/60 flex items-center justify-center gap-2.5 transition active:scale-95 border border-rose-400/30 cursor-pointer">
+            <i data-lucide="play-circle" class="w-4 h-4 sm:w-5 sm:h-5 text-amber-200"></i>
+            <span>Watch Demo Video (7s Showcase)</span>
+          </button>
+          <button id="quickRoutineBtn"
+            class="omamori-btn w-full sm:w-auto px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl text-white font-bold text-xs sm:text-sm shadow-xl flex items-center justify-center gap-2.5 cursor-pointer">
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-200"></i>
+            <span>Generate Today's Action Plan</span>
+          </button>
+          <button id="quickHacksBtn"
+            class="kin-btn w-full sm:w-auto px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl text-emerald-200 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="wrench" class="w-4 h-4 text-amber-400"></i>
+            <span>DIY Purifier Blueprints</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 1: DASHBOARD VIEW (Default) -->
+    <div id="dashboardView" class="space-y-9">
+
+      <!-- Top Grid: Real-Time Air Quality & Winter Inversion Banner -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7">
+
+        <!-- Live Air Quality Card (Styled like a Modern Command Altar) -->
+        <div id="telemetryCard"
+          class="lg:col-span-5 shrine-altar p-4 sm:p-6 lg:p-7 flex flex-col justify-between relative overflow-hidden shrine-roof transition-colors duration-500">
+          <!-- Golden Corner Brackets -->
+          <div class="kanamono-corner kanamono-tl"></div>
+          <div class="kanamono-corner kanamono-tr"></div>
+          <div class="kanamono-corner kanamono-bl"></div>
+          <div class="kanamono-corner kanamono-br"></div>
+
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <p id="telemetryModeBadge"
+                  class="text-[10px] sm:text-xs uppercase font-bold tracking-widest text-emerald-400 flex items-center gap-1.5 flex-wrap">
+                  <span
+                    class="px-2 py-0.5 rounded bg-emerald-950/90 text-emerald-300 border border-emerald-700/60 font-mono text-[9px] sm:text-[10px]">Simulated
+                    Demo Telemetry</span> &bull; <span>Verified Sensor Baseline</span>
+                </p>
+                <button id="refreshAqiBtn" onclick="window.refreshAqiData && window.refreshAqiData()"
+                  class="p-1 rounded-md text-emerald-400 hover:text-white hover:bg-emerald-950/80 transition cursor-pointer"
+                  title="Refresh Baseline Station Feed" aria-label="Refresh telemetry data">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+              <h2 id="cardCityName" class="text-2xl sm:text-3xl font-extrabold text-white mt-1 font-['Outfit']">Delhi
+                NCR</h2>
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs text-slate-300 mt-0.5">
+                <span id="cardRegion">Northern Plains &bull; Winter Smog Profile</span>
+                <span class="text-emerald-500">•</span>
+                <span id="telemetryTimestamp" class="text-emerald-300 font-medium">Demo Telemetry &bull; Baseline</span>
+              </div>
+              <p id="telemetrySource" class="text-[10px] text-slate-400 mt-1">Source: Central Pollution Control Board
+                (CPCB) / OpenAQ Ground Station Feed</p>
+            </div>
+            <div id="aqiBadge"
+              class="px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-[#991b1b] text-rose-100 border border-rose-400/50 flex items-center gap-1.5 sm:gap-2 shadow-lg shadow-rose-950/60 glow-hazard transition-all duration-500 shrink-0">
+              <span class="w-2 h-2 rounded-full bg-rose-200 animate-ping"></span>
+              <span id="aqiCategory">Air Quality Telemetry</span>
+            </div>
+          </div>
+
+          <!-- Main AQI Value Big Display with Fire Glow -->
+          <div class="my-4 sm:my-6 flex items-baseline gap-3 sm:gap-4">
+            <span id="cardAqiValue"
+              class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tighter text-rose-400 font-['Outfit'] fire-glow-red transition-colors duration-500">--</span>
+            <div>
+              <span id="cardAqiLabel"
+                class="text-xs sm:text-sm font-bold text-rose-300 block transition-colors duration-500">Air Quality
+                Index (AQI)</span>
+              <span class="text-[11px] sm:text-xs text-slate-300">Primary Pollutant: <strong id="cardPrimaryPollutant"
+                  class="text-white">PM2.5</strong></span>
+            </div>
+          </div>
+
+          <!-- Pollutant Breakdown Grid -->
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 pt-3 sm:pt-4 border-t border-emerald-900/60">
+            <div class="bg-[#050e09] p-2 sm:p-3 rounded-2xl border border-emerald-950/90 shadow-inner">
+              <span class="text-[9px] sm:text-[10px] text-slate-400 uppercase block font-semibold truncate">Fine
+                PM2.5</span>
+              <span id="cardPm25" class="text-xs sm:text-sm font-bold text-white">298.4 <span
+                  class="text-[9px] sm:text-[10px] font-normal text-slate-400">µg/m³</span></span>
+            </div>
+            <div class="bg-[#050e09] p-2 sm:p-3 rounded-2xl border border-emerald-950/90 shadow-inner">
+              <span class="text-[9px] sm:text-[10px] text-slate-400 uppercase block font-semibold truncate">Coarse
+                PM10</span>
+              <span id="cardPm10" class="text-xs sm:text-sm font-bold text-white">420.1 <span
+                  class="text-[9px] sm:text-[10px] font-normal text-slate-400">µg/m³</span></span>
+            </div>
+            <div class="bg-[#050e09] p-2 sm:p-3 rounded-2xl border border-emerald-950/90 shadow-inner">
+              <span class="text-[9px] sm:text-[10px] text-slate-400 uppercase block font-semibold truncate">Nitrogen
+                NO₂</span>
+              <span id="cardNo2" class="text-xs sm:text-sm font-bold text-white">68.2 <span
+                  class="text-[9px] sm:text-[10px] font-normal text-slate-400">ppb</span></span>
+            </div>
+          </div>
+
+          <!-- Weather & Thermal Inversion Alert Pill -->
+          <div
+            class="mt-3.5 sm:mt-4 p-3 sm:p-3.5 rounded-2xl bg-rose-950/50 border border-rose-500/50 flex items-start gap-2.5 sm:gap-3">
+            <i data-lucide="cloud-fog" class="w-4 h-4 sm:w-5 sm:h-5 text-rose-400 shrink-0 mt-0.5"></i>
+            <div>
+              <span class="text-xs font-bold text-rose-200 block">Thermal Inversion Advisory</span>
+              <p id="cardInversionAlert" class="text-[11px] sm:text-xs text-rose-100/90 mt-0.5 leading-snug">
+                Severe ground-level thermal inversion active until 11:30 AM. Pollutants trapped under cold air blanket.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 24-Hour Winter Smog & Ventilation Curve Chart -->
+        <div class="lg:col-span-7 ema-card p-4 sm:p-6 lg:p-7 flex flex-col justify-between shadow-xl shrine-roof">
+          <!-- Golden Corner Brackets -->
+          <div class="kanamono-corner kanamono-tl"></div>
+          <div class="kanamono-corner kanamono-tr"></div>
+          <div class="kanamono-corner kanamono-bl"></div>
+          <div class="kanamono-corner kanamono-br"></div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3 sm:mb-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="font-bold text-white text-sm sm:text-base">24-Hour Diurnal Smog & Ventilation Forecast</h3>
+                <span
+                  class="px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">Inversion
+                  Dynamics</span>
+              </div>
+              <p class="text-[11px] sm:text-xs text-slate-300">Tracks high-risk exposure hours vs optimal
+                flash-ventilation solar windows</p>
+            </div>
+            <!-- Safe window pill -->
+            <div
+              class="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 sm:py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[11px] sm:text-xs font-semibold self-start sm:self-auto">
+              <i data-lucide="sun" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400"></i>
+              <span>Optimal Window: <strong id="safeVentWindow" class="text-white">1:30 PM - 3:30 PM</strong></span>
+            </div>
+          </div>
+
+          <!-- Chart Canvas -->
+          <div class="h-48 sm:h-56 w-full relative">
+            <canvas id="aqiHourlyChart"></canvas>
+          </div>
+
+          <div
+            class="mt-3 sm:mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 text-center border-t border-emerald-950 pt-2.5 sm:pt-3">
+            <div>
+              <span class="text-[9px] sm:text-[10px] text-slate-400 block font-semibold">Morning Inversion</span>
+              <span class="text-[11px] sm:text-xs font-bold text-rose-400">6:00 AM - 10:30 AM</span>
+            </div>
+            <div>
+              <span class="text-[9px] sm:text-[10px] text-slate-400 block font-semibold">Solar Clean Window</span>
+              <span id="chartSolarWindow" class="text-[11px] sm:text-xs font-bold text-emerald-400">1:30 PM - 3:30
+                PM</span>
+            </div>
+            <div>
+              <span class="text-[9px] sm:text-[10px] text-slate-400 block font-semibold">Evening Stagnation</span>
+              <span class="text-[11px] sm:text-xs font-bold text-amber-400">5:30 PM - 9:00 PM</span>
+            </div>
+            <div>
+              <span class="text-[9px] sm:text-[10px] text-slate-400 block font-semibold">Indoor HEPA Protocol</span>
+              <span class="text-[11px] sm:text-xs font-bold text-teal-300">Continuous 24h</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vulnerable Household Profile Configurator -->
+      <div class="ema-card p-4 sm:p-6 shadow-xl shrine-roof">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
+          <div>
+            <h3 class="font-bold text-white text-sm sm:text-base flex items-center gap-2 sm:gap-2.5">
+              <i data-lucide="shield" class="w-4 h-4 sm:w-5 sm:h-5 text-rose-400"></i>
+              <span>Family Vulnerability Safeguards</span>
+            </h3>
+            <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5">Select household profiles to tailor AI exposure
+              warnings, indoor thresholds, and daily alerts</p>
+          </div>
+          <!-- Toggle Checkboxes -->
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3">
+            <label
+              class="flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-[#0a1811] border border-amber-600/40 cursor-pointer hover:border-amber-400 transition text-[11px] sm:text-xs font-medium shadow-sm">
+              <input type="checkbox" id="profileInfants"
+                class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded text-rose-600 focus:ring-0 cursor-pointer" checked>
+              <span>👶 Infants & Kids</span>
+            </label>
+            <label
+              class="flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-[#0a1811] border border-amber-600/40 cursor-pointer hover:border-amber-400 transition text-[11px] sm:text-xs font-medium shadow-sm">
+              <input type="checkbox" id="profileElderly"
+                class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded text-rose-600 focus:ring-0 cursor-pointer">
+              <span>👵 Seniors (65+)</span>
+            </label>
+            <label
+              class="flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-[#0a1811] border border-amber-600/40 cursor-pointer hover:border-amber-400 transition text-[11px] sm:text-xs font-medium shadow-sm">
+              <input type="checkbox" id="profileAsthma"
+                class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded text-rose-600 focus:ring-0 cursor-pointer" checked>
+              <span>🫁 Asthma Defense</span>
+            </label>
+            <label
+              class="flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-[#0a1811] border border-amber-600/40 cursor-pointer hover:border-amber-400 transition text-[11px] sm:text-xs font-medium shadow-sm">
+              <input type="checkbox" id="profilePets"
+                class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded text-rose-600 focus:ring-0 cursor-pointer">
+              <span>🐾 Household Pets</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Two-Column Layout: GenAI Assistant & Lifestyle / Impact Dashboard -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+
+        <!-- Left: Interactive GenAI Oracle Chamber -->
+        <div
+          class="lg:col-span-7 flex flex-col rounded-3xl bg-[#07110c] border border-rose-500/40 shadow-2xl overflow-hidden h-[540px] sm:h-[620px] lg:h-[700px] shrine-roof">
+          <!-- Golden Corner Brackets -->
+          <div class="kanamono-corner kanamono-tl"></div>
+          <div class="kanamono-corner kanamono-tr"></div>
+
+          <!-- Chamber Header -->
+          <div
+            class="px-4 sm:px-6 py-3 sm:py-4 bg-[#0d2117] border-b border-emerald-800/60 flex items-center justify-between">
+            <div class="flex items-center gap-2.5 sm:gap-3.5">
+              <div class="relative">
+                <div
+                  class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-rose-600 via-rose-500 to-amber-400 flex items-center justify-center text-white font-extrabold text-sm sm:text-base shadow-md border border-rose-300/50">
+                  <i data-lucide="bot" class="w-5 h-5 sm:w-6 sm:h-6 text-white"></i>
+                </div>
+                <span
+                  class="absolute -bottom-0.5 -right-0.5 w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-emerald-400 border-2 border-[#0d2117]"></span>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                  <h4 class="font-bold text-white text-xs sm:text-base">Kaze • Environmental Intelligence Engine</h4>
+                  <span id="kazeEngineBadge"
+                    class="text-[9px] sm:text-[10px] px-2 py-0.5 rounded font-medium bg-amber-950 text-amber-300 border border-amber-800/80 shrink-0">
+                    Expert Rule Engine Active
+                  </span>
+                </div>
+                <p class="text-[10px] sm:text-[11px] text-slate-300 hidden xs:block truncate">Winter Smog Navigation
+                  &bull; Exposure Optimization &bull; DIY Engineering</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <button id="clearChatBtn"
+                class="p-2 sm:p-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-[#143123] transition"
+                title="Clear Conversation" aria-label="Clear chat conversation">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Active Context Grounding Banner -->
+          <div id="chatContextPill"
+            class="px-4 sm:px-6 py-2 bg-[#06120b] border-b border-emerald-900/60 text-[10px] sm:text-[11px] text-emerald-300 font-medium flex items-center gap-2 truncate">
+            📍 <strong>Delhi NCR</strong> &bull; 👶 Infants &bull; 🫁 Asthma
+          </div>
+
+          <!-- Quick Suggestion Pills -->
+          <div
+            class="px-3 sm:px-4 py-2 bg-[#091710] border-b border-emerald-900/50 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+            <span class="text-[10px] sm:text-[11px] font-semibold text-slate-400 shrink-0">Quick Prompts:</span>
+            <button
+              class="quick-prompt-btn px-2.5 sm:px-3 py-1 rounded-full bg-[#10291d] hover:bg-rose-700/40 text-emerald-300 text-[11px] sm:text-xs whitespace-nowrap border border-emerald-800/50 transition">
+              👶 Protect my toddler today
+            </button>
+            <button
+              class="quick-prompt-btn px-2.5 sm:px-3 py-1 rounded-full bg-[#10291d] hover:bg-rose-700/40 text-emerald-300 text-[11px] sm:text-xs whitespace-nowrap border border-emerald-800/50 transition">
+              📅 Full low-emission routine
+            </button>
+            <button
+              class="quick-prompt-btn px-2.5 sm:px-3 py-1 rounded-full bg-[#10291d] hover:bg-rose-700/40 text-emerald-300 text-[11px] sm:text-xs whitespace-nowrap border border-emerald-800/50 transition">
+              🌀 DIY Corsi-Rosenthal box
+            </button>
+            <button
+              class="quick-prompt-btn px-2.5 sm:px-3 py-1 rounded-full bg-[#10291d] hover:bg-rose-700/40 text-emerald-300 text-[11px] sm:text-xs whitespace-nowrap border border-emerald-800/50 transition">
+              🪟 When to open windows?
+            </button>
+          </div>
+
+          <!-- Chat Messages Container -->
+          <div id="chatMessages" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3 sm:space-y-4">
+            <!-- Messages inserted here via JavaScript -->
+          </div>
+
+          <!-- Chat Input Bar -->
+          <div class="p-3 sm:p-5 bg-[#0d2117] border-t border-emerald-800/60">
+            <form id="chatForm" class="flex items-center gap-2 sm:gap-2.5">
+              <button type="button" id="voiceInputBtn"
+                class="p-2.5 sm:p-3 rounded-2xl bg-[#122c1f] text-rose-300 hover:text-white hover:bg-rose-600 transition border border-emerald-800/60 shadow-sm shrink-0 flex items-center justify-center cursor-pointer group active:scale-95"
+                title="Voice Input (Speech-to-Text)" aria-label="Voice input with speech recognition">
+                <i data-lucide="mic" class="w-4 h-4 sm:w-5 sm:h-5 text-rose-300 group-hover:text-white"></i>
+              </button>
+              <input type="text" id="chatInput" aria-label="Ask Kaze Air Quality Advisor"
+                placeholder="Ask Kaze about routines, DIY purifiers, school runs, or smog impact..."
+                class="flex-1 min-w-0 bg-[#050e09] text-slate-100 placeholder-slate-400 text-xs sm:text-sm rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3 border border-emerald-800/70 focus:outline-none focus:ring-2 focus:ring-rose-500 transition shadow-inner">
+              <button type="submit" id="sendBtn" aria-label="Submit message to Kaze"
+                class="omamori-btn p-2.5 sm:p-3 rounded-2xl text-white font-semibold transition shadow-lg flex items-center justify-center shrink-0 cursor-pointer">
+                <i data-lucide="send" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              </button>
+            </form>
+            <div class="flex items-center justify-between text-[10px] sm:text-[11px] text-slate-400 mt-2 px-1">
+              <span>Evidence-Based Environmental Science &bull; <span id="voiceEnabledBadgeText">Voice
+                  Enabled</span></span>
+              <span id="voiceStatus" class="text-rose-400 hidden font-bold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                <span id="voiceStatusText">Listening... speak query now</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Daily Routine Optimizer & Direct Impact Calculator -->
+        <div class="lg:col-span-5 space-y-6 sm:space-y-7">
+
+          <!-- Low-Emission Commute & Routine Optimizer Card -->
+          <div class="ema-card p-4 sm:p-6 shadow-xl shrine-roof">
+            <div class="flex items-center justify-between mb-3.5 sm:mb-4">
+              <h3 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                <i data-lucide="calendar-check" class="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400"></i>
+                <span>Commute & Exposure Configurator</span>
+              </h3>
+              <span id="impactSyncLabel" class="text-[11px] sm:text-xs text-rose-400 font-semibold">Dynamic Impact
+                Model</span>
+            </div>
+
+            <!-- Transit Mode Selector -->
+            <div class="space-y-4">
+              <div>
+                <label class="text-xs text-slate-300 font-medium block mb-1.5">Daily Transit Mode</label>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5" id="transitModeGroup">
+                  <button type="button" data-mode="metro"
+                    class="transit-btn active p-2 sm:p-2.5 rounded-2xl border border-rose-500 bg-rose-600/30 text-white text-xs font-semibold flex flex-col items-center gap-1 sm:gap-1.5 shadow-sm">
+                    <i data-lucide="train" class="w-4 h-4 text-rose-400"></i>
+                    <span>Metro Rail</span>
+                  </button>
+                  <button type="button" data-mode="carpool"
+                    class="transit-btn p-2 sm:p-2.5 rounded-2xl border border-emerald-800/70 bg-[#0c1f15] text-slate-300 text-xs font-semibold flex flex-col items-center gap-1 sm:gap-1.5 hover:border-emerald-600">
+                    <i data-lucide="users" class="w-4 h-4 text-emerald-400"></i>
+                    <span>Carpool (3+)</span>
+                  </button>
+                  <button type="button" data-mode="ev"
+                    class="transit-btn p-2 sm:p-2.5 rounded-2xl border border-emerald-800/70 bg-[#0c1f15] text-slate-300 text-xs font-semibold flex flex-col items-center gap-1 sm:gap-1.5 hover:border-emerald-600">
+                    <i data-lucide="zap" class="w-4 h-4 text-emerald-400"></i>
+                    <span>EV / E-Bus</span>
+                  </button>
+                  <button type="button" data-mode="wfh"
+                    class="transit-btn p-2 sm:p-2.5 rounded-2xl border border-emerald-800/70 bg-[#0c1f15] text-slate-300 text-xs font-semibold flex flex-col items-center gap-1 sm:gap-1.5 hover:border-emerald-600">
+                    <i data-lucide="home" class="w-4 h-4 text-emerald-400"></i>
+                    <span>Remote WFH</span>
+                  </button>
+                  <button type="button" data-mode="solo_car"
+                    class="transit-btn p-2 sm:p-2.5 rounded-2xl border border-emerald-800/70 bg-[#0c1f15] text-slate-300 text-xs font-semibold flex flex-col items-center gap-1 sm:gap-1.5 hover:border-emerald-600">
+                    <i data-lucide="car" class="w-4 h-4 text-rose-400"></i>
+                    <span>Solo Petrol</span>
+                  </button>
+                  <button type="button" data-mode="two_wheeler"
+                    class="transit-btn p-2 sm:p-2.5 rounded-2xl border border-emerald-800/70 bg-[#0c1f15] text-slate-300 text-xs font-semibold flex flex-col items-center gap-1 sm:gap-1.5 hover:border-emerald-600">
+                    <i data-lucide="bike" class="w-4 h-4 text-amber-400"></i>
+                    <span>Motorcycle</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Commute Distance Slider -->
+              <div>
+                <div class="flex justify-between text-xs font-medium mb-1">
+                  <span class="text-slate-300">Round-Trip Commute Distance</span>
+                  <span id="commuteKmDisplay" class="text-emerald-400 font-bold">14 km</span>
+                </div>
+                <input type="range" id="commuteKmInput" min="2" max="45" value="14" step="1"
+                  aria-label="Round-Trip Commute Distance in Kilometers"
+                  class="w-full h-2 bg-[#122a1e] rounded-lg appearance-none cursor-pointer accent-rose-500">
+              </div>
+
+              <!-- Air Purifier Runtime Slider -->
+              <div>
+                <div class="flex justify-between text-xs font-medium mb-1">
+                  <span class="text-slate-300">Indoor Filtration Runtime</span>
+                  <span id="purifierHoursDisplay" class="text-emerald-400 font-bold">10 hours</span>
+                </div>
+                <input type="range" id="purifierHoursInput" min="0" max="24" value="10" step="1"
+                  aria-label="Indoor Air Purifier Runtime in Hours"
+                  class="w-full h-2 bg-[#122a1e] rounded-lg appearance-none cursor-pointer accent-emerald-500">
+              </div>
+            </div>
+          </div>
+
+          <!-- Direct Impact Card -->
+          <div class="ema-card p-4 sm:p-6 shadow-xl relative overflow-hidden shrine-roof">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                <i data-lucide="activity" class="w-4 h-4 sm:w-5 sm:h-5 text-rose-400"></i>
+                <span>Direct Environmental & Health Impact</span>
+              </h3>
+              <span
+                class="px-2.5 sm:px-3 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
+                Today's Savings
+              </span>
+            </div>
+
+            <p class="text-xs text-slate-300 leading-relaxed mb-3.5" id="impactNarrative">
+              By choosing Metro over a solo vehicle for your 14 km roundtrip and running indoor filtration, here is your
+              measurable impact:
+            </p>
+
+            <!-- Metrics Quad -->
+            <div class="grid grid-cols-2 gap-2 sm:gap-3.5 mb-3.5 sm:mb-4">
+              <div class="p-3 sm:p-3.5 rounded-2xl bg-[#06100c]/95 border border-emerald-900/70 shadow-inner">
+                <span class="text-[9px] sm:text-[10px] uppercase font-bold text-slate-400 block truncate">CO₂
+                  Saved</span>
+                <div class="flex items-baseline gap-1 mt-1">
+                  <span id="impactCo2"
+                    class="text-xl sm:text-2xl font-extrabold text-emerald-400 font-['Outfit']">2.02</span>
+                  <span class="text-[10px] sm:text-xs font-semibold text-slate-400">kg</span>
+                </div>
+                <span id="impactSmartphones" class="text-[9px] sm:text-[10px] text-emerald-300 mt-0.5 block truncate">≈
+                  238 smartphone charges</span>
+              </div>
+
+              <div class="p-3 sm:p-3.5 rounded-2xl bg-[#06100c]/95 border border-emerald-900/70 shadow-inner">
+                <span class="text-[9px] sm:text-[10px] uppercase font-bold text-slate-400 block truncate">Tailpipe PM2.5
+                  Spared</span>
+                <div class="flex items-baseline gap-1 mt-1">
+                  <span id="impactPm25"
+                    class="text-xl sm:text-2xl font-extrabold text-teal-300 font-['Outfit']">0.532</span>
+                  <span class="text-[10px] sm:text-xs font-semibold text-slate-400">grams</span>
+                </div>
+                <span class="text-[9px] sm:text-[10px] text-teal-400 mt-0.5 block truncate">Soot spared from
+                  streets</span>
+              </div>
+
+              <div class="p-3 sm:p-3.5 rounded-2xl bg-[#06100c]/95 border border-emerald-900/70 shadow-inner">
+                <span class="text-[9px] sm:text-[10px] uppercase font-bold text-slate-400 block truncate">Cigarettes
+                  Equivalence</span>
+                <div class="flex items-baseline gap-1 mt-1">
+                  <span id="impactCigs"
+                    class="text-xl sm:text-2xl font-extrabold text-amber-400 font-['Outfit']">8.2</span>
+                  <span class="text-[10px] sm:text-xs font-semibold text-slate-400">cigs</span>
+                </div>
+                <span class="text-[9px] sm:text-[10px] text-amber-300 mt-0.5 block truncate">Toxicity shielded from
+                  lungs</span>
+              </div>
+
+              <div class="p-3 sm:p-3.5 rounded-2xl bg-[#06100c]/95 border border-emerald-900/70 shadow-inner">
+                <span class="text-[9px] sm:text-[10px] uppercase font-bold text-slate-400 block truncate">Health Risk
+                  Drop</span>
+                <div class="flex items-baseline gap-1 mt-1">
+                  <span id="impactRiskPct"
+                    class="text-xl sm:text-2xl font-extrabold text-rose-300 font-['Outfit']">86%</span>
+                  <span class="text-[10px] sm:text-xs font-semibold text-slate-400">lower</span>
+                </div>
+                <span class="text-[9px] sm:text-[10px] text-rose-400 mt-0.5 block truncate">Bronchial stress
+                  index</span>
+              </div>
+            </div>
+
+            <!-- Action Prompt -->
+            <button id="askImpactExplanationBtn"
+              class="w-full py-2.5 sm:py-3 rounded-2xl bg-[#0c1f15] hover:bg-rose-900/40 text-emerald-300 border border-emerald-600/50 text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-2 transition">
+              <i data-lucide="help-circle" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-rose-400"></i>
+              <span>Explain Scientific Calculation Methodology</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Indoor Air Quality Hacks Library -->
+      <section class="space-y-4 pt-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-2xl font-bold text-white flex items-center gap-2">
+              <i data-lucide="wrench" class="w-6 h-6 text-rose-400"></i>
+              <span>Open-Source Indoor Air Quality Hacks & Blueprints</span>
+            </h3>
+            <p class="text-xs text-slate-300">Field-tested low-cost engineering interventions for severe winter smog
+              episodes</p>
+          </div>
+          <span class="text-xs text-rose-400 font-medium">Click any card to inspect full DIY blueprints</span>
+        </div>
+
+        <div id="hacksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated via JavaScript -->
+        </div>
+      </section>
+
+      <!-- Community Smog Watch & Collaborative Reporting -->
+      <section class="ema-card p-6 sm:p-8 shadow-xl space-y-6 shrine-roof mb-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span
+                class="px-2.5 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">Civic
+                Watch</span>
+              <h3 class="text-lg sm:text-xl font-bold text-white">Hyperlocal Smog Hotspots & Clean Air Watch</h3>
+            </div>
+            <p class="text-xs text-slate-300 mt-1">Crowdsourced reports of stubble/biomass burning, open trash fires,
+              and localized diesel emissions</p>
+          </div>
+          <button id="openReportModalBtn"
+            class="px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-lg shadow-amber-950/60 shrink-0 w-full sm:w-auto">
+            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+            <span>Report Emission Incident</span>
+          </button>
+        </div>
+
+        <div id="communityReportsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pb-2">
+          <!-- Populated via JavaScript -->
+        </div>
+      </section>
+
+    </div>
+
+    <!-- VIEW 2: PHONE PREVIEW VIEW (Mobile App Mockup) -->
+    <div id="phoneView" class="hidden flex justify-center py-6">
+      <div class="phone-frame shadow-2xl relative">
+
+        <!-- iPhone Dynamic Island / Notch -->
+        <div class="phone-notch">
+          <div class="notch-island"></div>
+        </div>
+
+        <!-- Phone Screen Content -->
+        <div class="phone-screen overflow-y-auto">
+
+          <!-- Phone Status Bar -->
+          <div class="flex justify-between items-center text-xs text-slate-400 px-6 pt-3 pb-1">
+            <span class="font-bold text-white text-[13px]">9:41</span>
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="signal" class="w-3.5 h-3.5 text-white"></i>
+              <i data-lucide="wifi" class="w-3.5 h-3.5 text-white"></i>
+              <i data-lucide="battery" class="w-4 h-4 text-white"></i>
+            </div>
+          </div>
+
+          <!-- App Header Inside Phone -->
+          <div class="px-5 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-rose-500/20 border border-rose-500/50 flex items-center justify-center">
+                <svg class="w-5 h-5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.5">
+                  <path d="M2 5h20M4 8h16M7 5v15M17 5v15M6 13h12" />
+                </svg>
+              </div>
+              <h2 class="text-base font-extrabold text-white tracking-tight">AEROVA<br><span
+                  class="text-rose-400 text-xs font-semibold">Urban Air Quality AI</span></h2>
+            </div>
+            <span id="phoneCityPill"
+              class="text-[11px] font-semibold px-3 py-1 rounded-full bg-[#10271e] text-emerald-300 border border-emerald-700/60">
+              Delhi NCR
+            </span>
+          </div>
+
+          <!-- TAB 1: TODAY'S TELEMETRY & STATUS -->
+          <div id="phoneTab-today" class="phone-tab-content">
+            <!-- Main Air Quality Alert Card -->
+            <div class="px-5 py-2">
+              <div id="phoneAqiCard"
+                class="bg-gradient-to-r from-[#7a182b] to-[#991b1b] rounded-2xl p-4 text-white shadow-lg cursor-pointer hover:opacity-95 transition flex items-center justify-between border border-rose-500/40">
+                <div>
+                  <p class="text-xs uppercase font-medium text-rose-200 tracking-wider">Air Quality Status</p>
+                  <h3 id="phoneAqiText" class="text-lg font-bold mt-0.5">Air Quality Telemetry</h3>
+                  <p id="phonePrimaryText" class="text-[11px] text-rose-100/80 mt-0.5">PM2.5: 298.4 µg/m³ &bull;
+                    Inversion
+                    Alert</p>
+                </div>
+                <i data-lucide="chevron-right" class="w-6 h-6 text-rose-200"></i>
+              </div>
+            </div>
+
+            <!-- Safe Window Banner -->
+            <div class="px-5 py-2">
+              <div class="p-3 rounded-2xl bg-[#0c1f16] border border-emerald-800/60 flex items-center gap-2.5 text-xs">
+                <i data-lucide="sun" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                <div>
+                  <span class="text-slate-300 font-medium">Safe Flash-Ventilation Window:</span>
+                  <span class="text-emerald-300 font-bold block" id="phoneVentWindow">1:30 PM - 3:30 PM</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Today's Suggestions Section -->
+            <div class="px-5 py-3">
+              <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Today's Action Protocol</h4>
+              <div class="space-y-2.5">
+
+                <!-- Suggestion 1: Purifier -->
+                <div
+                  class="p-3.5 rounded-2xl bg-[#0c1f16] border border-emerald-800/50 hover:border-rose-500 transition flex items-center justify-between cursor-pointer"
+                  onclick="handlePhoneSuggestion('purifier')">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-9 h-9 rounded-xl bg-emerald-950 border border-emerald-700/60 flex items-center justify-center text-emerald-400">
+                      <i data-lucide="air-vent" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <h5 class="text-sm font-bold text-white">Continuous Air Filtration</h5>
+                      <p class="text-[11px] text-slate-400">Run HEPA purifier on sleep mode</p>
+                    </div>
+                  </div>
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                </div>
+
+                <!-- Suggestion 2: Low-emission commute -->
+                <div
+                  class="p-3.5 rounded-2xl bg-[#0c1f16] border border-emerald-800/50 hover:border-rose-500 transition flex items-center justify-between cursor-pointer"
+                  onclick="handlePhoneSuggestion('commute')">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-9 h-9 rounded-xl bg-emerald-950 border border-emerald-700/60 flex items-center justify-center text-emerald-400">
+                      <i data-lucide="train" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <h5 class="text-sm font-bold text-white">Switch to Metro / Rail Transit</h5>
+                      <p class="text-[11px] text-slate-400">Avoid 65% roadside toxic soot</p>
+                    </div>
+                  </div>
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                </div>
+
+                <!-- Suggestion 3: Cooking ventilation -->
+                <div
+                  class="p-3.5 rounded-2xl bg-[#0c1f16] border border-emerald-800/50 hover:border-rose-500 transition flex items-center justify-between cursor-pointer"
+                  onclick="handlePhoneSuggestion('cooking')">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-9 h-9 rounded-xl bg-emerald-950 border border-emerald-700/60 flex items-center justify-center text-emerald-400">
+                      <i data-lucide="flame-kindling" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <h5 class="text-sm font-bold text-white">Zero Open Flame Cooking</h5>
+                      <p class="text-[11px] text-slate-400">Use induction, vent with hood</p>
+                    </div>
+                  </div>
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                </div>
+
+                <!-- Suggestion 4: N95 Respirator -->
+                <div
+                  class="p-3.5 rounded-2xl bg-[#0c1f16] border border-emerald-800/50 hover:border-rose-500 transition flex items-center justify-between cursor-pointer"
+                  onclick="handlePhoneSuggestion('mask')">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-9 h-9 rounded-xl bg-emerald-950 border border-emerald-700/60 flex items-center justify-center text-emerald-400">
+                      <i data-lucide="shield" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <h5 class="text-sm font-bold text-white">Wear N95/FFP2 Respirator</h5>
+                      <p class="text-[11px] text-slate-400">Filters 95% sub-micron particulates</p>
+                    </div>
+                  </div>
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Direct Impact Card Inside Phone -->
+            <div class="px-5 py-3">
+              <div class="p-4 rounded-2xl bg-gradient-to-br from-[#0e271e] to-[#050e09] border border-emerald-800/60">
+                <span class="text-[11px] font-bold text-rose-400 uppercase tracking-wider block">Today's Personal
+                  Impact</span>
+                <div class="flex items-center justify-between mt-2">
+                  <div>
+                    <span class="text-2xl font-extrabold text-white" id="phoneCo2Saved">2.02 kg</span>
+                    <span class="text-[11px] text-slate-400 block">CO₂ Saved</span>
+                  </div>
+                  <div>
+                    <span class="text-2xl font-extrabold text-amber-400" id="phoneCigsAvoided">8.2</span>
+                    <span class="text-[11px] text-slate-400 block">Cigarettes Avoided</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: KAZE AI MOBILE ADVISOR -->
+          <div id="phoneTab-kaze" class="phone-tab-content hidden px-5 py-3 space-y-3">
+            <div class="p-3.5 rounded-2xl bg-[#0a1e15] border border-emerald-800/60 flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0">
+                <i data-lucide="bot" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-white">Kaze Mobile Air Advisor</h4>
+                <p class="text-[10px] text-emerald-300">Direct Safety Verdicts &bull; Diurnal Analysis</p>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <span class="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Tap Common
+                Inquiries:</span>
+              <button id="phoneVoiceQueryBtn" onclick="window.triggerPhoneVoicePrompt && window.triggerPhoneVoicePrompt()"
+                class="w-full text-left p-2.5 rounded-xl bg-[#0e2a1d] hover:bg-[#153a29] border border-emerald-700/80 text-emerald-200 text-[11px] font-semibold transition flex items-center justify-between cursor-pointer">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="mic" class="w-3.5 h-3.5 text-rose-400 animate-pulse"></i>
+                  <span>Voice Query (Speak to Kaze)</span>
+                </span>
+                <span class="text-[9px] px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800">Voice
+                  Input</span>
+              </button>
+              <button
+                onclick="document.getElementById('phoneKazeAnswer').innerHTML = '<strong>Verdict: NO — Strictly Avoid.</strong><br>8:00 AM coincides with peak nocturnal thermal inversion trapping cold PM2.5 at street level. Seniors & asthmatic individuals face severe bronchial irritation. Reschedule walk to 1:30–3:30 PM.'"
+                class="w-full text-left p-2.5 rounded-xl bg-[#091711] hover:bg-[#122e21] border border-emerald-900/60 text-slate-200 text-[11px] transition">
+                🫁 Is 8:00 AM walk safe for asthmatic mother?
+              </button>
+              <button
+                onclick="document.getElementById('phoneKazeAnswer').innerHTML = '<strong>Verdict: YES — Safe Window.</strong><br>Solar heating breaks the nocturnal ground inversion layer between 1:30 PM and 3:30 PM. Perform 15-minute cross-ventilation while running indoor HEPA filters.'"
+                class="w-full text-left p-2.5 rounded-xl bg-[#091711] hover:bg-[#122e21] border border-emerald-900/60 text-slate-200 text-[11px] transition">
+                🪟 When can I safely open windows today?
+              </button>
+              <button
+                onclick="document.getElementById('phoneKazeAnswer').innerHTML = '<strong>DIY Blueprint: Corsi-Rosenthal Box</strong><br>Combine four 20x20 MERV-13 furnace filters with a standard box fan. Costs ~$45, produces 400+ CADR, reducing indoor PM2.5 by 90% in 25 minutes.'"
+                class="w-full text-left p-2.5 rounded-xl bg-[#091711] hover:bg-[#122e21] border border-emerald-900/60 text-slate-200 text-[11px] transition">
+                🌀 How to build a $45 Corsi-Rosenthal purifier?
+              </button>
+            </div>
+
+            <div id="phoneKazeAnswer"
+              class="p-3 rounded-2xl bg-[#07130e] border border-emerald-800/80 text-[11px] text-emerald-200 leading-relaxed min-h-[90px]">
+              <span class="text-slate-400 italic">Select an inquiry above or tap below to launch full Kaze
+                chamber.</span>
+            </div>
+
+            <button
+              onclick="document.getElementById('viewDashboardBtn').click(); document.getElementById('chatMessages').scrollIntoView({behavior: 'smooth'})"
+              class="w-full py-2.5 rounded-xl bg-gradient-to-r from-rose-700 to-rose-600 hover:from-rose-600 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2">
+              <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+              <span>Launch Full Desktop Assistant</span>
+            </button>
+          </div>
+
+          <!-- TAB 3: DIURNAL ROUTINE TIMETABLE -->
+          <div id="phoneTab-routine" class="phone-tab-content hidden px-5 py-3 space-y-2.5">
+            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Diurnal Inversion Timetable</h4>
+            <div class="p-3 rounded-xl bg-[#091711] border border-rose-900/60 text-xs">
+              <div class="flex items-center justify-between text-rose-300 font-bold mb-1">
+                <span>06:00 – 10:30 AM</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-rose-950 text-rose-400 border border-rose-800">Hazard
+                  Spike</span>
+              </div>
+              <p class="text-[11px] text-slate-300">Severe nocturnal ground thermal inversion. Keep windows sealed, run
+                indoor HEPA, avoid outdoor runs.</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#091711] border border-amber-900/60 text-xs">
+              <div class="flex items-center justify-between text-amber-300 font-bold mb-1">
+                <span>10:30 – 01:30 PM</span>
+                <span
+                  class="text-[10px] px-2 py-0.5 rounded bg-amber-950 text-amber-400 border border-amber-800">Transition</span>
+              </div>
+              <p class="text-[11px] text-slate-300">Solar radiation begins convective mixing. Boundary layer lifts from
+                120m to 450m.</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#091711] border border-emerald-900/60 text-xs">
+              <div class="flex items-center justify-between text-emerald-300 font-bold mb-1">
+                <span>01:30 – 03:30 PM</span>
+                <span
+                  class="text-[10px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">Safe
+                  Window</span>
+              </div>
+              <p class="text-[11px] text-slate-300">Optimal solar dispersion. Safe for 15-minute indoor flash
+                ventilation and essential errands.</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#091711] border border-rose-900/60 text-xs">
+              <div class="flex items-center justify-between text-rose-300 font-bold mb-1">
+                <span>07:00 – 11:00 PM</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-rose-950 text-rose-400 border border-rose-800">Night
+                  Lock</span>
+              </div>
+              <p class="text-[11px] text-slate-300">Cool air descends, compressing emissions into lowest atmospheric
+                layer. Seal sleeping quarters.</p>
+            </div>
+          </div>
+
+          <!-- TAB 4: INDOOR AIR HACKS -->
+          <div id="phoneTab-hacks" class="phone-tab-content hidden px-5 py-3 space-y-2.5 pb-6">
+            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Top Clean Air Blueprints</h4>
+            <div
+              class="p-3 rounded-xl bg-[#091711] border border-emerald-900/60 text-xs cursor-pointer hover:border-emerald-500 transition"
+              onclick="document.getElementById('viewDashboardBtn').click(); openHackModal('corsi-rosenthal')">
+              <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Hospital Grade • $45</span>
+              <h5 class="font-bold text-white text-sm mt-0.5">Corsi-Rosenthal Box</h5>
+              <p class="text-[11px] text-slate-300 mt-1">4 MERV-13 filters + 20" box fan delivering 400+ CADR
+                filtration.</p>
+            </div>
+
+            <div
+              class="p-3 rounded-xl bg-[#091711] border border-emerald-900/60 text-xs cursor-pointer hover:border-emerald-500 transition"
+              onclick="document.getElementById('viewDashboardBtn').click(); openHackModal('wet-towel')">
+              <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Zero Cost • Emergency</span>
+              <h5 class="font-bold text-white text-sm mt-0.5">Wet Microfiber Inversion Trap</h5>
+              <p class="text-[11px] text-slate-300 mt-1">Moist cotton barriers capture airborne soot through inertial
+                impaction.</p>
+            </div>
+
+            <div
+              class="p-3 rounded-xl bg-[#091711] border border-emerald-900/60 text-xs cursor-pointer hover:border-emerald-500 transition"
+              onclick="document.getElementById('viewDashboardBtn').click(); openHackModal('inversion-ventilation')">
+              <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Free Protocol</span>
+              <h5 class="font-bold text-white text-sm mt-0.5">Solar Flash Ventilation</h5>
+              <p class="text-[11px] text-slate-300 mt-1">Flushes indoor CO2 buildup without allowing winter smog
+                penetration.</p>
+            </div>
+
+            <div
+              class="p-3 rounded-xl bg-[#091711] border border-emerald-900/60 text-xs cursor-pointer hover:border-emerald-500 transition"
+              onclick="document.getElementById('viewDashboardBtn').click(); openHackModal('kitchen-combustion')">
+              <span class="text-[10px] font-bold text-amber-400 uppercase tracking-wider">Clean Cooking • Zero
+                NO₂</span>
+              <h5 class="font-bold text-white text-sm mt-0.5">Indoor Kitchen Combustion Shield</h5>
+              <p class="text-[11px] text-slate-300 mt-1">Pre-ignition range hood protocol & induction boiling to prevent
+                indoor PM spikes.</p>
+            </div>
+
+            <div
+              class="p-3 rounded-xl bg-[#091711] border border-emerald-900/60 text-xs cursor-pointer hover:border-emerald-500 transition"
+              onclick="document.getElementById('viewDashboardBtn').click(); openHackModal('nasa-plants')">
+              <span class="text-[10px] font-bold text-teal-400 uppercase tracking-wider">NASA Bio-Filter • $15</span>
+              <h5 class="font-bold text-white text-sm mt-0.5">Sansevieria Night Oxygenation</h5>
+              <p class="text-[11px] text-slate-300 mt-1">Snake plants release nighttime oxygen via CAM photosynthesis
+                during sleep.</p>
+            </div>
+
+            <!-- CADR Efficacy Comparison Card -->
+            <div
+              class="p-3 rounded-xl bg-gradient-to-r from-[#061810] to-[#0c2419] border border-emerald-800/80 text-[11px]">
+              <div class="flex items-center justify-between text-emerald-300 font-bold mb-1">
+                <span>⚡ Filtration Comparison</span>
+                <span class="text-[10px] text-amber-300">Verified CADR</span>
+              </div>
+              <p class="text-slate-300 text-[10px] leading-relaxed">
+                DIY Corsi Box: <strong>450+ CADR ($45)</strong> &bull; Commercial HEPA: <strong>280 CADR
+                  ($320)</strong>. 8x more filtration per dollar invested.
+              </p>
+            </div>
+          </div>
+
+          <!-- Bottom Phone Navigation -->
+          <div
+            class="phone-nav border-t border-emerald-950/80 bg-[#06100c] py-2 px-6 flex justify-between items-center text-slate-400 text-[10px] mt-auto sticky bottom-0 z-20">
+            <button id="phoneNav-today" onclick="switchPhoneTab('today')"
+              class="flex flex-col items-center gap-1 text-rose-400 font-bold transition-colors">
+              <i data-lucide="home" class="w-4 h-4"></i>
+              <span>Today</span>
+            </button>
+            <button id="phoneNav-kaze" onclick="switchPhoneTab('kaze')"
+              class="flex flex-col items-center gap-1 text-slate-400 hover:text-white transition-colors">
+              <i data-lucide="bot" class="w-4 h-4"></i>
+              <span>Kaze AI</span>
+            </button>
+            <button id="phoneNav-routine" onclick="switchPhoneTab('routine')"
+              class="flex flex-col items-center gap-1 text-slate-400 hover:text-white transition-colors">
+              <i data-lucide="calendar" class="w-4 h-4"></i>
+              <span>Routine</span>
+            </button>
+            <button id="phoneNav-hacks" onclick="switchPhoneTab('hacks')"
+              class="flex flex-col items-center gap-1 text-slate-400 hover:text-white transition-colors">
+              <i data-lucide="wrench" class="w-4 h-4"></i>
+              <span>Hacks</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- HACKATHON DEMO & SYSTEM ARCHITECTURE FOOTER -->
+    <footer class="mt-16 pt-10 border-t border-rose-950/70 space-y-12 text-slate-300">
+
+      <!-- Section 1: How It Works Pipeline -->
+      <div>
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span
+            class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/40">
+            System Workflow
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-2 font-['Outfit']">How AEROVA Protects Urban
+            Communities</h3>
+          <p class="text-xs text-slate-400 mt-1.5">A 3-stage feedback loop combining live sensor data, microclimate
+            physics, and contextual reasoning.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Step 1 -->
+          <div class="ema-card p-6 rounded-2xl border border-emerald-900/60 relative flex flex-col justify-between">
+            <div>
+              <div
+                class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-400 font-bold text-sm mb-3">
+                01
+              </div>
+              <h4 class="text-base font-bold text-white font-['Outfit'] mb-1.5 flex items-center gap-2">
+                <i data-lucide="radio" class="w-4 h-4 text-rose-400"></i>
+                <span>Sensor & Inversion Telemetry</span>
+              </h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Ingests ground-station telemetry (CPCB / MPCB / OpenAQ / global feeds), tracking fine particulate spikes
+                (PM2.5,
+                PM10) alongside nocturnal boundary-layer thermal inversions that trap toxins close to streets.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-emerald-950 text-[11px] text-emerald-400 font-medium">
+              Feed: Regulatory Stations &bull; 24h Diurnal Curve
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div
+            class="ema-card p-6 rounded-2xl border border-rose-500/40 relative flex flex-col justify-between shadow-lg shadow-rose-950/30">
+            <div>
+              <div
+                class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-300 font-bold text-sm mb-3">
+                02
+              </div>
+              <h4 class="text-base font-bold text-white font-['Outfit'] mb-1.5 flex items-center gap-2">
+                <i data-lucide="cpu" class="w-4 h-4 text-amber-400"></i>
+                <span>Kaze Environmental Intelligence Engine</span>
+              </h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Scientific reasoning engine fusing hyper-local AQI with household vulnerability profiles (infants,
+                elderly 65+, asthma). Enforces direct Yes/No safety verdicts and thermal-inversion awareness with zero
+                hallucinations (with optional Google Gemini 2.5 Flash cloud API integration in Settings).
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-emerald-950 text-[11px] text-amber-300 font-medium">
+              Engine: Kaze Expert Engine &bull; Optional Gemini 2.5 Flash
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="ema-card p-6 rounded-2xl border border-emerald-900/60 relative flex flex-col justify-between">
+            <div>
+              <div
+                class="w-10 h-10 rounded-xl bg-teal-500/20 border border-teal-500/40 flex items-center justify-center text-teal-300 font-bold text-sm mb-3">
+                03
+              </div>
+              <h4 class="text-base font-bold text-white font-['Outfit'] mb-1.5 flex items-center gap-2">
+                <i data-lucide="shield-check" class="w-4 h-4 text-teal-400"></i>
+                <span>Personalized Defense & Impact</span>
+              </h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Synthesizes low-emission daily schedules, DIY Corsi-Rosenthal box blueprints, and verifies
+                mathematically quantified health savings: CO₂ spared (~118 charges/kg), PM2.5 avoided, and cigarette
+                equivalence.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-emerald-950 text-[11px] text-teal-300 font-medium">
+              Action: DIY Blueprints &bull; Quantified Health
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dedicated Section: About AEROVA & Winter Smog Physics -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#081510] border border-emerald-800/70 relative">
+        <div class="max-w-3xl">
+          <span class="text-[10px] uppercase font-bold text-rose-400 tracking-wider block mb-1">Environmental Mission &
+            Atmospheric Science</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-white font-['Outfit']">About AEROVA: Conquering the Winter
+            Thermal Inversion Trap</h3>
+          <p class="text-xs sm:text-sm text-slate-300 mt-2.5 leading-relaxed">
+            During winter across the Indo-Gangetic Plain and urban mountain valleys, cold dense air becomes trapped
+            beneath a blanket of warm air aloft—a phenomenon known as a <strong>nocturnal thermal inversion</strong>.
+            This acts like an atmospheric lid, concentrating vehicular exhaust, biomass smoke, and industrial
+            particulate matter into the bottom 150 meters where families live and breathe.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 pt-4 border-t border-emerald-900/70 text-xs">
+            <div class="p-3 rounded-xl bg-[#0c1f17] border border-emerald-900/60">
+              <strong class="text-amber-300 block mb-1">The Problem with Generic AQI</strong>
+              <p class="text-slate-400 text-[11px] leading-relaxed">Generic apps display single numbers without timing
+                advice, leaving asthmatic seniors and children outdoors during hazardous 8 AM smog spikes.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0c1f17] border border-emerald-900/60">
+              <strong class="text-emerald-300 block mb-1">Solar Dispersal Window</strong>
+              <p class="text-slate-400 text-[11px] leading-relaxed">AEROVA predicts the diurnal thermal lifting window
+                (typically 1:30–3:30 PM), letting households safely ventilate indoor spaces without smog infiltration.
+              </p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0c1f17] border border-emerald-900/60">
+              <strong class="text-rose-300 block mb-1">Democratized DIY Defense</strong>
+              <p class="text-slate-400 text-[11px] leading-relaxed">Commercial purifiers cost $300+. AEROVA shares
+                open-source $45 Corsi-Rosenthal blueprints with verified 400+ CADR filtration efficacy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Technical Architecture Grid -->
+      <div class="p-7 rounded-3xl bg-[#06110b] border border-emerald-800/60 relative shrine-roof">
+        <div
+          class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6 pb-4 border-b border-emerald-900/70">
+          <div>
+            <h4 class="text-lg font-bold text-white font-['Outfit'] flex items-center gap-2">
+              <i data-lucide="layers" class="w-5 h-5 text-rose-400"></i>
+              <span>Full-Stack Architecture & Vercel Serverless Deployment</span>
+            </h4>
+            <p class="text-xs text-slate-400 mt-0.5">Secure, low-latency deployment engineered for Vercel Serverless
+              hackathon verification.</p>
+          </div>
+          <span
+            class="text-xs font-mono px-3 py-1 rounded-xl bg-emerald-950 text-emerald-300 border border-emerald-800/70 shrink-0">
+            Production Build • v1.2.0
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-xs">
+          <div class="p-3.5 rounded-xl bg-[#091811] border border-emerald-900/60">
+            <span class="text-[10px] uppercase font-bold text-rose-400 block mb-1">Compute & Backend</span>
+            <strong class="text-white block text-sm">Python WSGI / Vercel Serverless</strong>
+            <p class="text-[11px] text-slate-400 mt-1">Lightweight Python microservice with asynchronous REST
+              controllers deployed on Vercel Serverless.</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[#091811] border border-emerald-900/60">
+            <span class="text-[10px] uppercase font-bold text-amber-400 block mb-1">Environmental Engine</span>
+            <strong class="text-white block text-sm">Kaze Domain Engine</strong>
+            <p class="text-[11px] text-slate-400 mt-1">Diurnal inversion rules + optional Google Gemini 2.5 Flash cloud
+              API.</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[#091811] border border-emerald-900/60">
+            <span class="text-[10px] uppercase font-bold text-teal-400 block mb-1">Key Management</span>
+            <strong class="text-white block text-sm">Secret Manager</strong>
+            <p class="text-[11px] text-slate-400 mt-1">Backend environment injection with zero API key leakage in client
+              code.</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[#091811] border border-emerald-900/60">
+            <span class="text-[10px] uppercase font-bold text-emerald-400 block mb-1">Interactive Client</span>
+            <strong class="text-white block text-sm">Tailwind + Chart.js</strong>
+            <p class="text-[11px] text-slate-400 mt-1">Living Japanese aesthetic, diurnal inversion curve, and phone
+              mockup.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Links, Credits, and Disclaimer -->
+      <div
+        class="pt-6 border-t border-rose-950/70 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-slate-400">
+        <div>
+          <div class="flex items-center gap-2 text-white font-bold text-sm">
+            <span>AEROVA</span>
+            <span class="text-rose-500">•</span>
+            <span>Built for Google PromptWars • Challenge 06</span>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1">
+            Data Attribution: Central Pollution Control Board (CPCB), Maharashtra Pollution Control Board (MPCB), OpenAQ
+            Global Telemetry, and World Air Quality Index (WAQI).
+          </p>
+          <p class="text-[10px] text-slate-400 mt-0.5 italic">
+            Disclaimer: AEROVA provides environmental guidance and exposure defense engineering. Not medical advice —
+            consult healthcare professionals for acute respiratory distress.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0 w-full sm:w-auto justify-start sm:justify-end">
+          <button id="footerDemoVideoBtn"
+            class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-700 via-rose-600 to-amber-500 hover:from-rose-600 hover:to-amber-400 text-white transition flex items-center gap-2 font-bold shadow-md shadow-rose-950/60 cursor-pointer">
+            <i data-lucide="play-circle" class="w-4 h-4 text-amber-200"></i>
+            <span>Watch Demo Video (7s Showcase)</span>
+          </button>
+          <a href="https://github.com/yaassshhhhh/promptwars" target="_blank" rel="noopener noreferrer"
+            class="px-4 py-2 rounded-xl bg-[#0d2117] hover:bg-rose-900/40 text-emerald-300 hover:text-white border border-emerald-800/70 hover:border-rose-500/70 transition flex items-center gap-2 font-medium">
+            <i data-lucide="github" class="w-4 h-4"></i>
+            <span>GitHub Repository</span>
+          </a>
+          <a href="https://promptwars-livid-sigma.vercel.app" target="_blank" rel="noopener noreferrer"
+            class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-700 to-rose-600 hover:from-rose-600 hover:to-rose-500 text-white transition flex items-center gap-2 font-bold shadow-md shadow-rose-950/60">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span>Live Web App</span>
+          </a>
+        </div>
+      </div>
+
+    </footer>
+
+  </main>
+
+  <!-- Hack Detail Modal (For step-by-step blueprints) -->
+  <div id="hackModal"
+    class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4">
+    <div
+      class="bg-[#0b1c15] border border-rose-500/50 rounded-2xl sm:rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-4 sm:p-8 shadow-2xl relative shrine-roof">
+      <button id="closeHackModalBtn"
+        class="absolute top-5 right-5 p-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-[#122e23] transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="hackModalContent">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Report Community Violation Modal -->
+  <div id="reportModal"
+    class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4">
+    <div
+      class="bg-[#0b1c15] border border-amber-500/50 rounded-2xl sm:rounded-3xl max-w-lg w-full p-4 sm:p-8 shadow-2xl relative shrine-roof">
+      <button id="closeReportModalBtn"
+        class="absolute top-5 right-5 p-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-[#122e23] transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div
+          class="w-10 h-10 rounded-2xl bg-amber-500/20 flex items-center justify-center text-amber-400 border border-amber-500/40">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-bold text-white text-xl">Report Emission Incident</h3>
+      </div>
+
+      <form id="reportForm" class="space-y-4">
+        <div>
+          <label class="text-xs text-slate-300 font-semibold block mb-1">Violation Category</label>
+          <select id="reportType"
+            class="w-full bg-[#07130e] text-white text-sm rounded-2xl px-4 py-3 border border-emerald-800/70 focus:ring-2 focus:ring-rose-500">
+            <option value="Open Biomass Burning">Open Biomass / Leaf Burning</option>
+            <option value="Garbage / Plastic Fire">Garbage / Plastic Burning</option>
+            <option value="Uncovered Construction Dust">Uncovered Construction Dust</option>
+            <option value="Industrial Stack Emissions">Illegal Industrial Stack Emissions</option>
+            <option value="Diesel Generator Idling">Excessive Diesel Generator Idling</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="text-xs text-slate-300 font-semibold block mb-1">Location (Neighborhood / Landmark)</label>
+          <input type="text" id="reportNeighborhood" placeholder="e.g. Rohini Sector 16 Park" required
+            class="w-full bg-[#07130e] text-white text-sm rounded-2xl px-4 py-3 border border-emerald-800/70 focus:ring-2 focus:ring-rose-500">
+        </div>
+
+        <div>
+          <label class="text-xs text-slate-300 font-semibold block mb-1">Incident Details</label>
+          <textarea id="reportDetails" rows="3"
+            placeholder="Describe the smoke plume, time of occurrence, or nearby affected schools/homes..." required
+            class="w-full bg-[#07130e] text-white text-sm rounded-2xl px-4 py-3 border border-emerald-800/70 focus:ring-2 focus:ring-rose-500"></textarea>
+        </div>
+
+        <button type="submit"
+          class="w-full py-3 rounded-2xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white font-bold text-sm shadow-xl transition">
+          Submit Report to Civic Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings & API Key Modal -->
+  <div id="settingsModal"
+    class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4">
+    <div
+      class="bg-[#0b1c15] border border-rose-500/50 rounded-2xl sm:rounded-3xl max-w-md w-full p-4 sm:p-6 shadow-2xl relative shrine-roof">
+      <button id="closeSettingsModalBtn"
+        class="absolute top-4 right-4 p-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-[#122e23] transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div
+          class="w-9 h-9 rounded-2xl bg-rose-500/20 flex items-center justify-center text-rose-400 border border-rose-500/40">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+        </div>
+        <h3 class="font-bold text-white text-lg">System Settings & Model Configuration</h3>
+      </div>
+
+      <div class="space-y-4 text-xs text-slate-300">
+        <p>
+          AEROVA is equipped with an integrated high-precision domain reasoning engine that operates immediately with
+          <strong>zero configuration</strong>.
+        </p>
+
+        <div>
+          <label class="text-xs text-slate-200 font-semibold block mb-1">Google Gemini API Key (Optional)</label>
+          <input type="password" id="userGeminiKey" placeholder="AIzaSy..."
+            class="w-full bg-[#07130e] text-white text-sm rounded-2xl px-4 py-3 border border-emerald-800/70 focus:ring-2 focus:ring-rose-500">
+          <p class="text-[11px] text-slate-400 mt-1">If provided, live queries will use Gemini 2.5 Flash. Otherwise, the
+            built-in domain reasoning engine handles all responses with zero latency.</p>
+        </div>
+
+        <div>
+          <label class="text-xs text-slate-200 font-semibold block mb-1">Japanese Sanctuary Ambience Track</label>
+          <div class="relative flex items-center">
+            <select id="zenTrackSelect"
+              onchange="window.switchJapaneseTrack && window.switchJapaneseTrack(this.value, this.options[this.selectedIndex].text)"
+              class="w-full bg-[#07130e] text-rose-300 text-xs font-medium rounded-2xl px-4 py-3 border border-emerald-800/70 hover:border-rose-500/60 focus:outline-none appearance-none cursor-pointer transition">
+              <option value="/static/audio/japanese_spiral_theme.mp3" selected>🌀 Spiral Theme (螺旋)</option>
+              <option value="/static/audio/japanese_spiritual_zen.mp3">🌸 Spiritual Zen (霊性)</option>
+              <option value="/static/audio/japanese_uzumaki_spiral.mp3">🌌 Uzumaki Spiral (うずまき)</option>
+            </select>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-rose-400 absolute right-3 pointer-events-none"></i>
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button id="saveSettingsBtn"
+            class="omamori-btn px-5 py-2.5 rounded-2xl text-white font-semibold text-xs transition">
+            Save Configuration
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scientific Calculation Methodology Modal -->
+  <div id="methodologyModal"
+    class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4">
+    <div
+      class="bg-[#0b1c15] border border-emerald-500/50 rounded-2xl sm:rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-8 shadow-2xl relative shrine-roof">
+      <button id="closeMethodologyModalBtn"
+        class="absolute top-5 right-5 p-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-[#122e23] transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div
+          class="w-10 h-10 rounded-2xl bg-emerald-500/20 flex items-center justify-center text-emerald-400 border border-emerald-500/40">
+          <i data-lucide="calculator" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-white text-xl font-['Outfit']">Scientific Calculation Methodology</h3>
+          <p class="text-xs text-slate-400">Peer-reviewed formulas, emission factors, and environmental health
+            conversions.</p>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-xs text-slate-200">
+        <!-- 1. Carbon Savings -->
+        <div class="p-3.5 rounded-2xl bg-[#07130e] border border-emerald-900/70">
+          <h4 class="font-bold text-emerald-300 text-sm flex items-center gap-2 mb-1">
+            <i data-lucide="leaf" class="w-4 h-4 text-emerald-400"></i>
+            <span>1. CO₂ Offset & Smartphone Charging Equivalency</span>
+          </h4>
+          <p class="text-slate-300 leading-relaxed">
+            • <strong>Baseline Solo Car Emission:</strong> 0.170 kg CO₂ per km (Central Pollution Control Board & EPA
+            Light Vehicle Standard).<br>
+            • <strong>Modal Factors:</strong> Metro Rail: 0.15× baseline &bull; EV/E-Bus: 0.20-0.30× &bull; Carpool
+            (3+): 0.35× &bull; Remote WFH: 0.00×.<br>
+            • <strong>Formula:</strong> CO₂ Saved (kg) = Distance (km) × 0.170 × (1.0 - Mode Factor). Metro factor 0.15 → 28 km Metro = 28 × 0.170 × 0.85 = 4.05 kg CO₂ (14 km = 2.02 kg).<br>
+            • <strong>Smartphone Charges:</strong> EPA Greenhouse Gas equivalency factor (1 kg CO₂ ≈ 118 full smartphone
+            recharges of a standard 12Wh battery).
+          </p>
+        </div>
+
+        <!-- 2. Inhaled PM2.5 & Cigarettes -->
+        <div class="p-3.5 rounded-2xl bg-[#07130e] border border-emerald-900/70">
+          <h4 class="font-bold text-amber-300 text-sm flex items-center gap-2 mb-1">
+            <i data-lucide="flame" class="w-4 h-4 text-amber-400"></i>
+            <span>2. PM2.5 Toxicity & Cigarettes Equivalent</span>
+          </h4>
+          <p class="text-slate-300 leading-relaxed">
+            • <strong>Berkeley Earth Rule:</strong> 22 µg/m³ ambient PM2.5 exposure equates to smoking <strong>1
+              cigarette</strong> of toxic fine particulate burden over average human daily ventilation volume (15
+            m³/day).<br>
+            • <strong>Indoor Filtration Component:</strong> Purifier Hours × 0.625 m³/h × (Ambient PM2.5 × 0.85).<br>
+            • <strong>Commute Shielding:</strong> Street-level exhaust micro-climate creates 1.35× ambient PM2.5 on open
+            roadways. Enclosed Metro, EV, and WFH shield 70%–85% of this direct tailpipe exposure.
+          </p>
+        </div>
+
+        <!-- 3. Dynamic Health Risk Drop -->
+        <div class="p-3.5 rounded-2xl bg-[#07130e] border border-emerald-900/70">
+          <h4 class="font-bold text-rose-300 text-sm flex items-center gap-2 mb-1">
+            <i data-lucide="heart-pulse" class="w-4 h-4 text-rose-400"></i>
+            <span>3. Dynamic Health Risk Reduction Percentage</span>
+          </h4>
+          <p class="text-slate-300 leading-relaxed">
+            • Synthesizes indoor HEPA air cleaning hours (0-24h), cleaner commute mode, and roundtrip distance.<br>
+            • Dynamically calculated between <strong>18%</strong> and <strong>95%</strong>, ensuring zero static numbers
+            and instantaneous synchronization with all slider movements.
+          </p>
+        </div>
+
+        <!-- Action button inside modal -->
+        <div class="pt-2 flex justify-end gap-3">
+          <button id="askKazeFromModalBtn"
+            class="omamori-btn px-5 py-2.5 rounded-xl text-white font-bold text-xs flex items-center gap-2 shadow-lg">
+            <i data-lucide="bot" class="w-4 h-4"></i>
+            <span>Ask Kaze AI to Analyze My Footprint</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Demonstration Showcase Modal -->
+  <div id="demoVideoModal"
+    class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4">
+    <div
+      class="bg-[#0b1c15] border border-rose-500/60 rounded-2xl sm:rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto p-4 sm:p-7 shadow-2xl relative shrine-roof">
+      <button id="closeDemoVideoModalBtn"
+        class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-[#122e23] transition z-10 cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-3">
+        <div
+          class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-rose-700 to-amber-500 flex items-center justify-center text-white border border-rose-400/50">
+          <i data-lucide="play" class="w-5 h-5 text-white fill-white"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 class="font-bold text-white text-lg sm:text-xl font-['Outfit']">AEROVA Product Showcase & Diurnal
+              Simulation</h3>
+            <span
+              class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 text-[10px] font-mono border border-emerald-800">Preview
+              Clip &bull; 0:07 Ambient Simulation</span>
+          </div>
+          <p class="text-[11px] text-slate-400">Google PromptWars &bull; Challenge 06 &bull; Urban Air Quality & Winter
+            Smog Defense</p>
+        </div>
+      </div>
+
+      <!-- Video Player Container -->
+      <div
+        class="relative rounded-2xl overflow-hidden bg-black aspect-video border border-emerald-900/80 shadow-2xl my-3">
+        <video id="demoVideoPlayer" controls loop class="w-full h-full object-cover">
+          <source src="/static/videos/background.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <!-- Core Platform Modules Demonstrated -->
+      <div class="mt-4 pt-3 border-t border-emerald-900/60 space-y-2 text-xs">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400 block">Core Architecture & Interactive
+          Modules:</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+          <div class="p-2.5 rounded-xl bg-[#07130e] border border-emerald-950 flex items-start gap-2">
+            <span class="font-mono text-amber-400 font-bold">01</span>
+            <span class="text-slate-300">Hyperlocal Sensor Telemetry & Diurnal Thermal Inversion Dynamics</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[#07130e] border border-emerald-950 flex items-start gap-2">
+            <span class="font-mono text-amber-400 font-bold">02</span>
+            <span class="text-slate-300">Kaze Intelligence Engine: Direct Yes/No Safety Verdicts & Vulnerability</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[#07130e] border border-emerald-950 flex items-start gap-2">
+            <span class="font-mono text-amber-400 font-bold">03</span>
+            <span class="text-slate-300">Direct Impact Engine: CO₂ Spared, Cigarettes Avoided & Risk Reduction</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[#07130e] border border-emerald-950 flex items-start gap-2">
+            <span class="font-mono text-amber-400 font-bold">04</span>
+            <span class="text-slate-300">Civic Hotspots, $45 Corsi-Rosenthal Blueprints & Mobile App Simulator</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-emerald-900/60 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="text-[11px] text-slate-400">
+          Source code open-source on GitHub • Deployed live on Vercel
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="https://github.com/yaassshhhhh/promptwars" target="_blank" rel="noopener noreferrer"
+            class="px-3.5 py-1.5 rounded-xl bg-[#0d2117] hover:bg-[#153425] text-emerald-300 border border-emerald-800 transition flex items-center gap-1.5 font-medium text-[11px]">
+            <i data-lucide="github" class="w-3.5 h-3.5"></i>
+            <span>GitHub</span>
+          </a>
+          <a href="https://promptwars-livid-sigma.vercel.app" target="_blank" rel="noopener noreferrer"
+            class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-700 to-rose-600 text-white font-bold transition flex items-center gap-1.5 text-[11px]">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span>Open App</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/static/js/sakura_particles.js"></script>
+  <script src="/static/js/impact.js"></script>
+  <script src="/static/js/ai_chat.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script>
+    // Initialize Lucide icons
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+  </script>
+</body>
+
+</html>

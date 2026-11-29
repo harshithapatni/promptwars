@@ -1,0 +1,819 @@
+/* ==========================================================================
+   ⛩️ SAMURAI & SACRED JINJA MASTER UI THEME ⛩️
+   Living 3D Animated Samurai Backdrop, Blood Moon & Higanbana Lilies
+   Torii Gate Architecture, 3D Petal Blizzard & Washi Glassmorphism
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800;900&family=Noto+Serif+JP:wght@400;600;700;900&family=Yuji+Boku&family=Cinzel:wght@600;700;900&family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+:root {
+  /* Traditional Japanese Colors (日本の伝統色) */
+  --shu-iro: #dc2626;         /* Vermilion / Cinnabar Red (朱色) */
+  --shu-bright: #f43f5e;      /* Radiant Torii Crimson */
+  --beni-hi: #991b1b;         /* Deep Crimson Lacquer (紅緋) */
+  --kuro-urushi: #050a07;     /* Deep Lacquer Black (黒漆) */
+  --kin-paku: #f59e0b;        /* Pure Gold Leaf (金箔) */
+  --kin-glow: #fbbf24;        /* Radiant Shrine Gold */
+  --sakura-pink: #f472b6;     /* Cherry Blossom Petal (桜色) */
+  --sakura-soft: #fce7f3;     /* Pale Blossom Silk (薄桜) */
+  --matsuba-iro: #10b981;     /* Sacred Pine Needle Green (松葉色) */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: -0.012em;
+  background-color: var(--kuro-urushi);
+  color: #f1f5f9;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', 'Space Grotesk', sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* ==========================================================================
+   ⚔️ LIVING 3D ANIMATED SAMURAI BACKDROP & BLOOD MOON REALM 🌕
+   ========================================================================== */
+
+.samurai-backdrop-wrapper {
+  position: fixed;
+  inset: -45px;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transform: translate3d(calc(var(--mouse-norm-x, 0) * -16px), calc(var(--mouse-norm-y, 0) * -10px), 0);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes samuraiBreathing {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-0.6%, -0.4%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.samurai-backdrop {
+  position: absolute;
+  inset: -20px;
+  background: url('/static/images/samurai_bg.jpg') no-repeat center 20%;
+  background-size: cover;
+  filter: brightness(0.96) contrast(1.15) saturate(1.2);
+  animation: samuraiBreathing 20s infinite ease-in-out;
+  transform-origin: 50% 30%;
+  will-change: transform;
+  z-index: 0;
+}
+
+.samurai-video-bg {
+  position: absolute;
+  inset: -20px;
+  width: calc(100% + 40px);
+  height: calc(100% + 40px);
+  object-fit: cover;
+  object-position: center 25%;
+  filter: brightness(0.92) contrast(1.15) saturate(1.22);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+  will-change: opacity, transform;
+}
+
+.samurai-video-bg.is-loaded {
+  opacity: 1;
+}
+
+/* Pulsing Red Aura Behind Blood Moon */
+.blood-moon-aura {
+  position: absolute;
+  top: 9%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.45) 0%, rgba(220, 38, 38, 0.25) 45%, rgba(153, 27, 27, 0.08) 70%, transparent 85%);
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 2;
+  animation: bloodMoonAuraPulse 4s infinite alternate ease-in-out;
+  mix-blend-mode: screen;
+}
+
+@keyframes bloodMoonAuraPulse {
+  0% {
+    opacity: 0.55;
+    transform: translateX(-50%) scale(0.95);
+    filter: blur(20px) drop-shadow(0 0 25px rgba(220, 38, 38, 0.7));
+  }
+  100% {
+    opacity: 0.95;
+    transform: translateX(-50%) scale(1.18);
+    filter: blur(34px) drop-shadow(0 0 55px rgba(239, 68, 68, 0.95));
+  }
+}
+
+/* Periodic Katana Blade Glint */
+.katana-glint {
+  position: absolute;
+  bottom: 22%;
+  left: calc(50% + 18px);
+  width: 50px;
+  height: 2.5px;
+  background: linear-gradient(90deg, transparent, #ffffff, #fecdd3, transparent);
+  box-shadow: 0 0 10px #ffffff, 0 0 20px #f43f5e;
+  transform: rotate(32deg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  animation: katanaShine 6.5s infinite ease-in-out 2.5s;
+}
+
+@keyframes katanaShine {
+  0%, 82%, 100% { opacity: 0; transform: rotate(32deg) scaleX(0.2); }
+  88% { opacity: 1; transform: rotate(32deg) scaleX(1.4); filter: drop-shadow(0 0 15px #fff); }
+  94% { opacity: 0; transform: rotate(32deg) scaleX(0.7); }
+}
+
+/* Atmospheric Floating Mist & Ground Shadow */
+.ink-mist-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background: 
+    radial-gradient(ellipse at 50% 100%, rgba(3, 7, 5, 0.78) 0%, rgba(3, 7, 5, 0.3) 45%, transparent 75%),
+    radial-gradient(circle at 85% 30%, rgba(220, 38, 38, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 15% 30%, rgba(220, 38, 38, 0.12) 0%, transparent 40%),
+    linear-gradient(to top, rgba(3, 7, 5, 0.6) 0%, transparent 35%);
+}
+
+.samurai-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: 
+    radial-gradient(circle at 50% 15%, rgba(244, 63, 94, 0.08) 0%, transparent 55%),
+    linear-gradient(to bottom, 
+      rgba(4, 9, 6, 0.45) 0%, 
+      rgba(4, 9, 6, 0.15) 35%, 
+      rgba(4, 9, 6, 0.35) 70%, 
+      rgba(4, 9, 6, 0.75) 100%
+    );
+  pointer-events: none;
+}
+
+/* Typography Classes (Modern Executive Sans) */
+.font-kanji {
+  font-family: 'Outfit', sans-serif;
+}
+.font-calligraphy {
+  font-family: 'Outfit', sans-serif;
+}
+.font-sacred {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.05em;
+}
+
+/* Custom Japanese Vermilion Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(5, 10, 7, 0.9);
+  border-left: 1px solid rgba(220, 38, 38, 0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #f43f5e, #dc2626, #991b1b);
+  border-radius: 9999px;
+  box-shadow: 0 0 10px rgba(220, 38, 38, 0.7);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #fb7185;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ==========================================================================
+   ⛩️ SHRINE ARCHITECTURAL PILLARS (TORII GATE SCREEN BORDERS)
+   ========================================================================== */
+
+.torii-pillar-left {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 14px;
+  background: linear-gradient(to right, #7f1d1d, #dc2626, #ef4444, #991b1b);
+  border-right: 1.5px solid var(--kin-paku);
+  box-shadow: 4px 0 20px rgba(220, 38, 38, 0.45);
+  z-index: 30;
+  pointer-events: none;
+}
+
+.torii-pillar-right {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  background: linear-gradient(to left, #7f1d1d, #dc2626, #ef4444, #991b1b);
+  border-left: 1.5px solid var(--kin-paku);
+  box-shadow: -4px 0 20px rgba(220, 38, 38, 0.45);
+  z-index: 30;
+  pointer-events: none;
+}
+
+.torii-pillar-ring {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  height: 8px;
+  background: linear-gradient(to right, #d97706, #fbbf24, #f59e0b);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.85);
+  border-radius: 2px;
+}
+
+@media (max-width: 1024px) {
+  .torii-pillar-left, .torii-pillar-right {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   ⛩️ TRANSLUCENT WASHI GLASS CARDS & SHRINE ARCHITECTURE
+   ========================================================================== */
+
+.shrine-roof {
+  position: relative;
+  border-top: 3.5px solid var(--shu-iro);
+  border-radius: 1.75rem;
+}
+
+.shrine-roof::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 20%;
+  right: 20%;
+  height: 4px;
+  background: linear-gradient(to right, transparent, var(--kin-glow), var(--kin-paku), var(--kin-glow), transparent);
+  box-shadow: 0 0 16px var(--kin-glow), 0 0 4px #fff;
+  border-radius: 4px;
+  z-index: 10;
+}
+
+/* Golden Corner Brackets (Kanamono 金物 - Brass Temple Ornaments) */
+.kanamono-corner {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-color: var(--kin-paku);
+  pointer-events: none;
+  z-index: 15;
+  filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.7));
+}
+.kanamono-tl { top: 0; left: 0; border-top: 2.5px solid; border-left: 2.5px solid; border-top-left-radius: 1.5rem; }
+.kanamono-tr { top: 0; right: 0; border-top: 2.5px solid; border-right: 2.5px solid; border-top-right-radius: 1.5rem; }
+.kanamono-bl { bottom: 0; left: 0; border-bottom: 2.5px solid; border-left: 2.5px solid; border-bottom-left-radius: 1.5rem; }
+.kanamono-br { bottom: 0; right: 0; border-bottom: 2.5px solid; border-right: 2.5px solid; border-bottom-right-radius: 1.5rem; }
+
+/* Grand Hero Shrine Sanctum (Washi Glass with Samurai & Moon view) */
+.shrine-honden {
+  position: relative;
+  background: linear-gradient(135deg, rgba(8, 16, 12, 0.58) 0%, rgba(5, 11, 8, 0.62) 50%, rgba(20, 7, 12, 0.58) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(220, 38, 38, 0.55);
+  box-shadow: 
+    0 25px 60px -15px rgba(0, 0, 0, 0.85),
+    0 0 35px rgba(220, 38, 38, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  border-radius: 2.25rem;
+  overflow: hidden;
+}
+
+/* Authentic Japanese Shimenawa (注連縄) Rope */
+.shimenawa-bar {
+  position: relative;
+  height: 8px;
+  background: repeating-linear-gradient(
+    45deg,
+    #785324,
+    #785324 8px,
+    #d97706 8px,
+    #d97706 16px,
+    #b45309 16px,
+    #b45309 24px
+  );
+  border-radius: 4px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6), 0 0 8px rgba(217, 119, 6, 0.4);
+}
+
+.shide-paper {
+  position: absolute;
+  top: 8px;
+  width: 14px;
+  height: 24px;
+  background: #f8fafc;
+  clip-path: polygon(0% 0%, 100% 0%, 50% 35%, 100% 70%, 50% 100%, 0% 70%, 50% 35%);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+  animation: shideFlutter 4s infinite ease-in-out;
+}
+@keyframes shideFlutter {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(5deg) scaleX(0.95); }
+}
+
+/* ==========================================================================
+   ✨ JAPANESE SHRINE GLITTER & GOLD LEAF KINPAKU STYLING (金箔・神社の光彩)
+   ========================================================================== */
+
+@keyframes shrineGlitterSweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes shrineSparkleTwinkle {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.85) rotate(0deg);
+    filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.4));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25) rotate(45deg);
+    filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.95)) drop-shadow(0 0 18px rgba(254, 240, 138, 0.8));
+  }
+}
+
+@keyframes goldAuraBreathe {
+  0%, 100% {
+    box-shadow: 0 0 18px -2px rgba(245, 158, 11, 0.25), inset 0 0 12px rgba(251, 191, 36, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 32px 2px rgba(245, 158, 11, 0.5), inset 0 0 20px rgba(251, 191, 36, 0.15);
+  }
+}
+
+.shrine-glitter-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.shrine-glitter-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 15%,
+    rgba(254, 240, 138, 0.05) 32%,
+    rgba(251, 191, 36, 0.2) 42%,
+    rgba(255, 255, 255, 0.4) 47%,
+    rgba(251, 191, 36, 0.2) 52%,
+    rgba(254, 240, 138, 0.05) 62%,
+    transparent 80%
+  );
+  background-size: 260% 100%;
+  animation: shrineGlitterSweep 8s infinite ease-in-out;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.shrine-glitter-badge {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(220, 38, 38, 0.2) 100%);
+  border: 1px solid rgba(251, 191, 36, 0.6);
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+}
+
+.shrine-sparkle-star {
+  display: inline-block;
+  color: var(--kin-glow);
+  animation: shrineSparkleTwinkle 3s infinite ease-in-out;
+}
+
+.shrine-sparkle-delayed {
+  animation-delay: 1.5s;
+}
+
+/* ==========================================================================
+   🏮 GLOWING SHRINE LANTERNS
+   ========================================================================== */
+
+@keyframes lanternSway {
+  0%, 100% { transform: rotate(0deg); }
+  33% { transform: rotate(3.5deg); }
+  66% { transform: rotate(-3.5deg); }
+}
+
+.lantern-sway {
+  transform-origin: top center;
+  animation: lanternSway 5s infinite ease-in-out;
+}
+
+@keyframes lanternEmberPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.8)) drop-shadow(0 0 26px rgba(220, 38, 38, 0.6));
+  }
+  50% {
+    filter: drop-shadow(0 0 22px rgba(245, 158, 11, 0.98)) drop-shadow(0 0 42px rgba(220, 38, 38, 0.9));
+  }
+}
+
+.lantern-glow {
+  animation: lanternEmberPulse 2.8s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   🏷️ TRADITIONAL RED HANKO / INKAN SEALS & VOTIVE EMA PLAQUES
+   ========================================================================== */
+
+.hanko-seal {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 58px;
+  height: 58px;
+  border: 3px solid #dc2626;
+  border-radius: 10px;
+  color: #dc2626;
+  font-family: 'Shippori Mincho', serif;
+  font-weight: 900;
+  font-size: 15px;
+  line-height: 1.08;
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.22) 0%, rgba(220, 38, 38, 0.08) 100%);
+  box-shadow: 
+    inset 0 0 10px rgba(220, 38, 38, 0.45),
+    0 0 16px rgba(220, 38, 38, 0.4);
+  transform: rotate(-3deg);
+  letter-spacing: -0.5px;
+  user-select: none;
+  position: relative;
+}
+.hanko-seal::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px dashed rgba(220, 38, 38, 0.6);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+/* Washi Glass Plaque Cards (Ema 絵馬) */
+.ema-card {
+  position: relative;
+  background: linear-gradient(135deg, rgba(7, 16, 12, 0.62) 0%, rgba(5, 11, 8, 0.66) 60%, rgba(4, 9, 6, 0.7) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(245, 158, 11, 0.4);
+  border-radius: 1.75rem;
+  box-shadow: 
+    0 14px 40px -10px rgba(0, 0, 0, 0.8),
+    0 0 20px rgba(245, 158, 11, 0.12),
+    inset 0 1px 0 rgba(245, 158, 11, 0.25);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ema-card:hover {
+  border-color: var(--kin-glow);
+  box-shadow: 
+    0 20px 48px -8px rgba(0, 0, 0, 0.9),
+    0 0 30px rgba(245, 158, 11, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Sacred Shrine Altar (祭壇 Saidan) for AQI Display */
+.shrine-altar {
+  position: relative;
+  background: 
+    radial-gradient(circle at 50% 30%, rgba(220, 38, 38, 0.22) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(10, 22, 16, 0.65) 0%, rgba(6, 13, 9, 0.68) 50%, rgba(4, 9, 6, 0.72) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 2px solid rgba(220, 38, 38, 0.6);
+  border-radius: 2rem;
+  box-shadow: 
+    0 20px 50px -10px rgba(0, 0, 0, 0.9),
+    0 0 40px rgba(220, 38, 38, 0.3);
+}
+
+/* ==========================================================================
+   🔥 DYNAMIC AQI GLOW & COUNTER THEMES (Red > 200, Yellow 101-200, Green <= 100)
+   ========================================================================== */
+
+/* Red Glow: AQI > 200 (Severe / Hazardous) */
+@keyframes sacredFireGlowRed {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(244, 63, 94, 0.85), 0 0 45px rgba(220, 38, 38, 0.65), 0 0 75px rgba(220, 38, 38, 0.45);
+  }
+  50% {
+    text-shadow: 0 0 40px rgba(244, 63, 94, 0.98), 0 0 70px rgba(220, 38, 38, 0.85), 0 0 110px rgba(220, 38, 38, 0.55);
+  }
+}
+.fire-glow, .fire-glow-red {
+  animation: sacredFireGlowRed 2.5s infinite ease-in-out;
+}
+
+/* Yellow / Amber Glow: 100 < AQI <= 200 (Moderate / Sensitive Groups) */
+@keyframes sacredFireGlowYellow {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(251, 191, 36, 0.85), 0 0 45px rgba(245, 158, 11, 0.65), 0 0 75px rgba(217, 119, 6, 0.4);
+  }
+  50% {
+    text-shadow: 0 0 38px rgba(251, 191, 36, 0.98), 0 0 65px rgba(245, 158, 11, 0.85), 0 0 100px rgba(217, 119, 6, 0.55);
+  }
+}
+.fire-glow-yellow {
+  animation: sacredFireGlowYellow 2.5s infinite ease-in-out;
+}
+
+/* Green / Jade Emerald Glow: AQI <= 100 (Good / Clean Air) */
+@keyframes sacredFireGlowGreen {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(52, 211, 153, 0.85), 0 0 45px rgba(16, 185, 129, 0.65), 0 0 75px rgba(5, 150, 105, 0.4);
+  }
+  50% {
+    text-shadow: 0 0 38px rgba(52, 211, 153, 0.98), 0 0 65px rgba(16, 185, 129, 0.85), 0 0 100px rgba(5, 150, 105, 0.55);
+  }
+}
+.fire-glow-green {
+  animation: sacredFireGlowGreen 2.5s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   🌸 BLOOMING SAKURA OVERHANGS & 3D PETALS
+   ========================================================================== */
+
+.sakura-branch-tl {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 360px;
+  height: 270px;
+  pointer-events: none;
+  z-index: 25;
+  filter: drop-shadow(0 8px 24px rgba(220, 38, 38, 0.38));
+  opacity: 0.95;
+  transition: opacity 0.3s ease;
+}
+
+.sakura-branch-tr {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 380px;
+  height: 290px;
+  pointer-events: none;
+  z-index: 25;
+  filter: drop-shadow(0 8px 24px rgba(220, 38, 38, 0.38));
+  opacity: 0.95;
+  transform: scaleX(-1);
+  transition: opacity 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .sakura-branch-tl, .sakura-branch-tr {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   📱 SACRED POCKET AMULET (PHONE FRAME MOCKUP)
+   ========================================================================== */
+
+.phone-frame {
+  width: 100%;
+  max-width: 380px;
+  height: 760px;
+  max-height: calc(100vh - 120px);
+  background: #09130e;
+  border: 10px solid #1a2c22;
+  border-radius: 46px;
+  overflow: hidden;
+  box-shadow: 
+    0 30px 70px -15px rgba(0, 0, 0, 0.95),
+    0 0 45px rgba(220, 38, 38, 0.35),
+    inset 0 0 0 1.5px rgba(245, 158, 11, 0.4);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  margin: 0 auto;
+}
+
+@media (max-width: 420px) {
+  .phone-frame {
+    border-width: 6px;
+    border-radius: 32px;
+  }
+}
+
+.phone-notch {
+  width: 100%;
+  height: 28px;
+  background: #050b08;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+}
+
+.notch-island {
+  width: 110px;
+  height: 20px;
+  background: #000;
+  border-radius: 20px;
+}
+
+.phone-screen {
+  flex: 1;
+  background: #060e0a;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.phone-nav {
+  height: 60px;
+}
+
+/* ==========================================================================
+   📜 SACRED CHAT & ORACLE CHAMBER TYPOGRAPHY
+   ========================================================================== */
+
+.prose-dark {
+  font-size: 0.885rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+}
+
+.prose-dark h3 {
+  font-family: 'Outfit', 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 0.6rem;
+  margin-bottom: 0.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-bottom: 1px solid rgba(244, 114, 182, 0.2);
+  padding-bottom: 0.25rem;
+}
+
+.prose-dark h4 {
+  font-family: 'Outfit', 'Space Grotesk', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f472b6;
+  margin-top: 0.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.prose-dark p {
+  margin-bottom: 0.5rem;
+}
+
+.prose-dark ul {
+  list-style-type: disc;
+  padding-left: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose-dark li {
+  margin-bottom: 0.25rem;
+}
+
+.prose-dark strong {
+  color: #ffffff;
+}
+
+.prose-dark hr {
+  border-color: rgba(220, 38, 38, 0.3);
+  margin: 0.85rem 0;
+}
+
+/* Japanese Omamori Silk Cord Button Styles */
+.omamori-btn {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 50%, #991b1b 100%);
+  border: 1.5px solid rgba(254, 202, 202, 0.4);
+  box-shadow: 0 6px 20px -2px rgba(220, 38, 38, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.omamori-btn:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #b91c1c 100%);
+  box-shadow: 0 8px 26px rgba(220, 38, 38, 0.85), 0 0 16px rgba(244, 114, 182, 0.4);
+  transform: translateY(-1.5px) scale(1.02);
+}
+.omamori-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Gold Accent Button */
+.kin-btn {
+  background: linear-gradient(135deg, #163628 0%, #10291e 100%);
+  border: 1.5px solid rgba(245, 158, 11, 0.55);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(245, 158, 11, 0.3);
+  transition: all 0.25s ease;
+}
+.kin-btn:hover {
+  background: linear-gradient(135deg, #1c4533 0%, #143326 100%);
+  border-color: var(--kin-glow);
+  box-shadow: 0 6px 22px rgba(245, 158, 11, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Pulse animation for high hazard AQI */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(225, 29, 72, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(225, 29, 72, 0.85);
+  }
+}
+
+.glow-hazard {
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   📱 ULTRA-COMPREHENSIVE RESPONSIVE ADAPTATIONS
+   ========================================================================== */
+
+/* Prevent iOS Safari 16px auto-zoom glitch */
+@media (max-width: 640px) {
+  input[type="text"],
+  input[type="password"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .shrine-honden, .shrine-altar, .ema-card {
+    border-radius: 1.25rem !important;
+  }
+  .kanamono-corner {
+    width: 10px;
+    height: 10px;
+  }
+  .shrine-roof::before {
+    left: 10%;
+    right: 10%;
+    height: 3px;
+  }
+}
+
+/* On small mobile screens (< 480px), phone frame becomes clean full-width card */
+@media (max-width: 480px) {
+  .phone-frame {
+    border: none !important;
+    border-radius: 1.25rem !important;
+    max-height: none !important;
+    height: auto !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .phone-notch {
+    display: none !important;
+  }
+}
+
+/* Prevent any accidental horizontal page overflow */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden !important;
+  position: relative;
+}
+
+main {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
